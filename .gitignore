@@ -1,0 +1,12 @@
+# Exports WordPress d'origine (conservés en local uniquement)
+/*_files/
+/ePortfolio de Radu SAILA BTS SIO.html
+/Glossaire _ ePortfolio de Radu SAILA BTS SIO.html
+/Mission SIO _ ePortfolio de Radu SAILA BTS SIO.html
+/Tutoriel – Installation ePortfolio _ ePortfolio de Radu SAILA BTS SIO.html
+/Rapport-de-stage-1er-annee-BTS-1.pdf
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Radu-Mihail SAILA — ePortfolio BTS SIO SISR</title>
-  <meta name="description" content="ePortfolio BTS SIO option SISR de Radu-Mihail SAILA : CV, lettre de motivation, rapport de stage G. Pompidou (Apache Guacamole, DMZ, Tiering AD), Mission Linux GSB, schéma réseau et glossaire cybersécurité.">
+  <meta name="description" content="ePortfolio BTS SIO option SISR de Radu-Mihail SAILA (thème Persona 3 Reload) : CV, lettre de motivation, rapport de stage G. Pompidou (Apache Guacamole, DMZ, Tiering AD), Mission Linux GSB, schéma réseau et glossaire cybersécurité.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -19,21 +19,22 @@
     <div class="container nav-inner">
       <a href="#accueil" class="brand">
         <span class="brand-badge">SISR</span>
-        <span class="brand-text">Radu <strong>SAILA</strong></span>
+        <span class="brand-text">RADU <strong>SAILA</strong></span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Menu principal">
-        <a href="#profil">Profil &amp; CV</a>
+        <a href="#cv">CV</a>
+        <a href="#profil">Parcours</a>
         <a href="#competences">Compétences</a>
         <a href="#stage">Stage ENILV</a>
-        <a href="#missions">Missions &amp; Réseau</a>
-        <a href="#tutoriel">Tutoriel DMZ</a>
+        <a href="#missions">Missions</a>
+        <a href="#tutoriel">Tuto DMZ</a>
         <a href="#glossaire">Glossaire</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Changer de thème" title="Basculer thème clair / sombre">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Changer de thème" title="Basculer Dark Hour / Jour">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -50,8 +51,8 @@
           </svg>
         </button>
 
-        <a href="assets/docs/Rapport-de-stage-1er-annee-BTS-1.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-primary nav-cta">
-          Rapport PDF
+        <a href="assets/docs/CV-Radu-SAILA.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-primary nav-cta">
+          CV PDF
         </a>
 
         <button class="nav-burger" id="navBurger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
@@ -66,39 +67,46 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="accueil">
-      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-bg-shards" aria-hidden="true">
+        <div class="shard shard-1"></div>
+        <div class="shard shard-2"></div>
+        <div class="shard shard-3"></div>
+        <div class="moon-orb"></div>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="status-pill">
             <span class="pulse-dot"></span>
-            Recherche de stage (6 semaines) : 11 janv. – 19 fév. 2027
+            MISSION STAGE // 11 JANV. – 19 FÉV. 2027 (6 SEMAINES)
           </div>
 
           <h1>
-            Radu-Mihail <span class="gradient-text">SAILA</span>
+            <span class="hero-kicker">BTS SIO • OPTION SISR</span>
+            RADU-MIHAIL <span class="gradient-text">SAILA</span>
           </h1>
           <p class="hero-subtitle">
-            Étudiant en 2<sup>ème</sup> année de <strong>BTS SIO option SISR</strong> au lycée Jean-Monnet Mermoz à Aurillac — passionné par l'administration systèmes, les réseaux d'entreprise et la cybersécurité.
+            Étudiant en 2<sup>ème</sup> année de <strong>BTS SIO option SISR</strong> au lycée Jean-Monnet Mermoz à Aurillac — spécialisé en administration systèmes, réseaux Cisco/Huawei, infrastructure Linux/AD et cybersécurité.
           </p>
 
           <div class="hero-actions">
-            <a href="#stage" class="btn btn-primary">Découvrir mon stage ENILV</a>
-            <a href="#profil" class="btn btn-outline">CV &amp; Lettre de motivation</a>
+            <a href="#cv" class="btn btn-primary">Voir mon CV</a>
+            <a href="#stage" class="btn btn-outline">Stage ENILV</a>
             <a href="#contact" class="btn btn-ghost">Me contacter</a>
           </div>
 
           <div class="hero-metrics">
             <div class="metric-card">
-              <span class="metric-value">7</span>
+              <span class="metric-value">07</span>
               <span class="metric-label">Stages en entreprise</span>
             </div>
             <div class="metric-card">
               <span class="metric-value">SISR</span>
-              <span class="metric-label">Réseaux &amp; Infrastructure</span>
+              <span class="metric-label">Réseaux &amp; Sécurité</span>
             </div>
             <div class="metric-card">
-              <span class="metric-value">Bac Pro SN</span>
-              <span class="metric-label">Option RISC (Mention AB)</span>
+              <span class="metric-value">BAC PRO</span>
+              <span class="metric-label">SN RISC (Mention AB)</span>
             </div>
           </div>
         </div>
@@ -110,7 +118,7 @@
               <span class="dot yellow"></span>
               <span class="dot green"></span>
             </div>
-            <span class="terminal-title">rsaila@btsinfo-aurillac: ~/profil</span>
+            <span class="terminal-title">STATUS // rsaila@btsinfo-aurillac</span>
           </div>
           <div class="terminal-body">
             <pre><code><span class="t-prompt">$</span> cat profil.yml
@@ -121,7 +129,7 @@
 <span class="t-key">stage_recherche:</span>
   <span class="t-key">duree:</span> <span class="t-str">"6 semaines"</span>
   <span class="t-key">periode:</span> <span class="t-str">"11 janvier – 19 février 2027"</span>
-<span class="t-key">stack_cle:</span>
+<span class="t-key">equipement_cle:</span>
   - <span class="t-str">"Cisco L2/L3 &amp; Huawei (VLAN, STP, ACL, QoS)"</span>
   - <span class="t-str">"Active Directory, DNS, DHCP, Tiering / HardenAD"</span>
   - <span class="t-str">"Debian 12, Docker, Apache Guacamole, Squid"</span>
@@ -134,25 +142,74 @@
       </div>
     </section>
 
-    <!-- PROFIL, CV & LETTRE DE MOTIVATION -->
+    <!-- SECTION CV DÉDIÉE (VISIBLE DIRECTEMENT) -->
+    <section class="section section-alt" id="cv">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-eyebrow">01 // DOSSIER CANDIDAT</span>
+            <h2>Curriculum Vitae</h2>
+            <p>Mon CV complet à jour : formation, 7 expériences de stage, coordonnées et compétences.</p>
+          </div>
+          <div class="btn-row" style="margin-top: 0;">
+            <a class="btn btn-primary" href="assets/docs/CV-Radu-SAILA.pdf" target="_blank" rel="noopener" download="CV-Radu-SAILA.pdf">
+              Télécharger le CV (PDF)
+            </a>
+            <button class="btn btn-outline" type="button" data-lightbox="assets/img/cv-radu-saila.png" data-caption="CV complet de Radu-Mihail SAILA">
+              Plein écran
+            </button>
+          </div>
+        </div>
+
+        <div class="card p3-panel cv-showcase">
+          <div class="cv-showcase-info">
+            <div class="badge badge-accent">Profil — 20 ans • BTS SIO SISR</div>
+            <h3>Radu-Mihail SAILA</h3>
+            <p>
+              Élève de 20 ans en classe de BTS SIO au lycée Jean-Monnet Mermoz à Aurillac. Sérieux en classe tout comme en entreprise, particulièrement curieux et entreprenant.
+            </p>
+            <ul class="check-list">
+              <li><strong>Téléphone :</strong> <code>07 81 63 20 03</code></li>
+              <li><strong>Email :</strong> <code>radusailapro@gmail.com</code></li>
+              <li><strong>Mobilité :</strong> Aurillac (10 rue de la Bride, 15000) &amp; Rodez (20 avenue de Montpellier, 12000)</li>
+              <li><strong>Expériences :</strong> 7 stages informatiques et techniques de 2023 à 2026</li>
+              <li><strong>Création vidéo :</strong> Adobe Premiere Pro, Photoshop, YouTube &amp; TikTok (QR code sur le CV)</li>
+            </ul>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button" data-lightbox="assets/img/cv-radu-saila.png" data-caption="CV complet de Radu-Mihail SAILA">
+                Agrandir le CV
+              </button>
+              <a class="btn btn-outline" href="assets/docs/CV-Radu-SAILA.pdf" target="_blank" rel="noopener" download="CV-Radu-SAILA.pdf">
+                Télécharger en PDF
+              </a>
+            </div>
+          </div>
+
+          <div class="cv-preview-frame">
+            <img src="assets/img/cv-radu-saila.png" alt="CV de Radu-Mihail SAILA" class="zoomable-img" data-lightbox="assets/img/cv-radu-saila.png" data-caption="CV complet de Radu-Mihail SAILA">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS & LETTRE DE MOTIVATION -->
     <section class="section" id="profil">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Présentation &amp; Candidature</span>
-          <h2>Profil, CV &amp; Lettre de Motivation</h2>
-          <p>Mon parcours scolaire, mes 7 expériences en milieu professionnel et ma lettre de motivation pour mon stage de 2<sup>ème</sup> année.</p>
+          <span class="section-eyebrow">02 // SOCIAL LINK &amp; CANDIDATURE</span>
+          <h2>Parcours, Expériences &amp; Lettre de Motivation</h2>
+          <p>Retrace mon évolution scolaire et professionnelle à travers mes 7 stages, ainsi que ma lettre de motivation pour mon stage de 2<sup>ème</sup> année.</p>
         </div>
 
-        <div class="tabs-bar" role="tablist" aria-label="Onglets profil">
-          <button class="tab-btn active" data-tab-group="profil" data-tab="parcours" role="tab" aria-selected="true">Parcours &amp; Expériences</button>
-          <button class="tab-btn" data-tab-group="profil" data-tab="cv-visuel" role="tab" aria-selected="false">CV Complet (Aperçu)</button>
+        <div class="tabs-bar" role="tablist" aria-label="Onglets parcours">
+          <button class="tab-btn active" data-tab-group="profil" data-tab="parcours" role="tab" aria-selected="true">Parcours &amp; 7 Stages</button>
           <button class="tab-btn" data-tab-group="profil" data-tab="lettre" role="tab" aria-selected="false">Lettre de Motivation</button>
         </div>
 
         <!-- Onglet 1 : Parcours & Expériences -->
         <div class="tab-panel active" data-panel-group="profil" data-panel="parcours">
           <div class="profil-two-col">
-            <div class="card">
+            <div class="card p3-panel">
               <div class="card-header">
                 <h3>Expériences professionnelles</h3>
                 <span class="badge">7 stages</span>
@@ -225,7 +282,7 @@
             </div>
 
             <div class="profil-side-stack">
-              <div class="card">
+              <div class="card p3-panel">
                 <div class="card-header">
                   <h3>Formation &amp; Diplômes</h3>
                 </div>
@@ -248,7 +305,7 @@
                 </div>
               </div>
 
-              <div class="card">
+              <div class="card p3-panel">
                 <div class="card-header">
                   <h3>Langues &amp; Savoir-être</h3>
                 </div>
@@ -282,35 +339,9 @@
           </div>
         </div>
 
-        <!-- Onglet 2 : CV Visuel -->
-        <div class="tab-panel" data-panel-group="profil" data-panel="cv-visuel">
-          <div class="card cv-showcase">
-            <div class="cv-showcase-info">
-              <h3>Curriculum Vitae — Radu-Mihail SAILA</h3>
-              <p>Élève de 20 ans en BTS SIO au lycée Jean-Monnet Mermoz à Aurillac, sérieux en classe comme en entreprise, particulièrement curieux et entreprenant.</p>
-              <ul class="check-list">
-                <li>Coordonnées : <code>07 81 63 20 03</code> • <code>radusailapro@gmail.com</code></li>
-                <li>Mobilité : Aurillac (10 rue de la Bride, 15000) &amp; Rodez (20 avenue de Montpellier, 12000)</li>
-                <li>7 expériences de stage en maintenance, support, réseaux et sécurité (2023 – 2026)</li>
-              </ul>
-              <div class="btn-row">
-                <button class="btn btn-primary" type="button" data-lightbox="assets/img/cv-radu-saila.png" data-caption="CV complet de Radu-Mihail SAILA">
-                  Agrandir le CV
-                </button>
-                <a class="btn btn-outline" href="assets/docs/CV-Radu-SAILA.pdf" target="_blank" rel="noopener" download="CV-Radu-SAILA.pdf">
-                  Télécharger le CV (PDF)
-                </a>
-              </div>
-            </div>
-            <div class="cv-preview-frame">
-              <img src="assets/img/cv-radu-saila.png" alt="CV de Radu-Mihail SAILA" class="zoomable-img" data-lightbox="assets/img/cv-radu-saila.png" data-caption="CV complet de Radu-Mihail SAILA">
-            </div>
-          </div>
-        </div>
-
-        <!-- Onglet 3 : Lettre de Motivation -->
+        <!-- Onglet 2 : Lettre de Motivation -->
         <div class="tab-panel" data-panel-group="profil" data-panel="lettre">
-          <article class="card letter-card">
+          <article class="card p3-panel letter-card">
             <div class="letter-top">
               <div>
                 <strong>Radu-Mihail SAILA</strong><br>
@@ -358,13 +389,13 @@
     <section class="section section-alt" id="competences">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Savoir-faire SISR</span>
+          <span class="section-eyebrow">03 // SKILLSET SISR</span>
           <h2>Compétences Techniques</h2>
           <p>Compétences acquises entre mon Bac Pro SN RISC, ma formation BTS SIO SISR, mes TP d'infrastructure et mon stage à l'ENILV.</p>
         </div>
 
         <div class="skills-grid">
-          <div class="card skill-card">
+          <div class="card p3-panel skill-card">
             <div class="skill-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
             </div>
@@ -375,7 +406,7 @@
             </div>
           </div>
 
-          <div class="card skill-card">
+          <div class="card p3-panel skill-card">
             <div class="skill-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
@@ -386,7 +417,7 @@
             </div>
           </div>
 
-          <div class="card skill-card">
+          <div class="card p3-panel skill-card">
             <div class="skill-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
             </div>
@@ -397,7 +428,7 @@
             </div>
           </div>
 
-          <div class="card skill-card">
+          <div class="card p3-panel skill-card">
             <div class="skill-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
             </div>
@@ -416,7 +447,7 @@
       <div class="container">
         <div class="section-header section-header-row">
           <div>
-            <span class="section-eyebrow">Stage BTS SIO 1ère Année • 01/06 au 03/07/2026</span>
+            <span class="section-eyebrow">04 // MISSION PRINCIPALE • 01/06 AU 03/07/2026</span>
             <h2>Rapport de Stage — G. Pompidou - ENILV Aurillac</h2>
             <p>Projet réalisé en équipe avec Kévin Wu et Ouassim Ouassou : déploiement d'Apache Guacamole en DMZ, résolution d'incident WebSocket Squid, configuration Huawei et durcissement Active Directory par Tiering (HardenAD).</p>
           </div>
@@ -436,7 +467,7 @@
         <!-- Stage Tab 1 -->
         <div class="tab-panel active" data-panel-group="stage" data-panel="guacamole">
           <div class="two-col-wide">
-            <div class="card">
+            <div class="card p3-panel">
               <h3>Architecture réseau &amp; Switch Huawei</h3>
               <p>
                 Après la visite de l'établissement et l'étude de la topologie, nous avons analysé la cohabitation de plusieurs sites web sur un même serveur via le <strong>Name-Based Virtual Hosting</strong> et un <strong>Reverse Proxy</strong> centralisant les requêtes.
@@ -462,8 +493,8 @@ docker ps</code></pre>
               </div>
             </div>
 
-            <div class="card">
-              <div class="code-block">
+            <div class="card p3-panel">
+              <div class="code-block" style="margin-top: 0;">
                 <div class="code-head">
                   <span>docker-compose.yml — Stack Guacamole + MySQL 8.4</span>
                   <button class="copy-btn" type="button" data-copy>Copier</button>
@@ -512,7 +543,7 @@ services:
         <!-- Stage Tab 2 -->
         <div class="tab-panel" data-panel-group="stage" data-panel="dmz-ldap">
           <div class="cards-grid-2">
-            <div class="card">
+            <div class="card p3-panel">
               <h3>Double authentification (TOTP), LDAP &amp; URL racine</h3>
               <p>
                 Activation des extensions <strong>TOTP</strong>, <strong>Recording</strong> et <strong>LDAP</strong> dans <code>docker-compose.yml</code>, avec volume partagé <code>initdb</code> pour initialiser le schéma MySQL JDBC, et ajout de <code>WEBAPP_CONTEXT: ROOT</code> pour accéder directement sans <code>/guacamole</code>.
@@ -533,12 +564,12 @@ LDAP_PORT: "389"
 LDAP_USER_BASE_DN: "OU=Personnels,OU=Utilisateurs,OU=EPL,DC=pompidou,DC=sio"
 LDAP_USER_SEARCH_FILTER: '(&(objectClass=user)(memberOf=CN=GG_Supervision,...))'</code></pre>
               </div>
-              <p class="muted-note">
+              <p class="muted-note" style="margin-top: 0.75rem;">
                 Le filtre <code>LDAP_USER_SEARCH_FILTER</code> cible uniquement le groupe d'administration <code>GG_Supervision</code> afin de masquer les autres comptes du domaine.
               </p>
             </div>
 
-            <div class="card">
+            <div class="card p3-panel">
               <h3>Intégration en DMZ &amp; Résolution de l'incident Squid WebSocket</h3>
               <ul class="check-list">
                 <li><strong>Intégration DMZ :</strong> attribution d'une IP du plan d'adressage DMZ, ajout de l'enregistrement DNS et passage du port switch en mode <code>access</code> sur le VLAN DMZ.</li>
@@ -564,7 +595,7 @@ LDAP_USER_SEARCH_FILTER: '(&(objectClass=user)(memberOf=CN=GG_Supervision,...))'
         <!-- Stage Tab 3 -->
         <div class="tab-panel" data-panel-group="stage" data-panel="tiering">
           <div class="two-col-wide">
-            <div class="card">
+            <div class="card p3-panel">
               <h3>Modèle de Tiering Active Directory &amp; HardenAD</h3>
               <p>
                 Le <strong>Tiering</strong> cloisonne les privilèges d'administration en niveaux afin d'éviter qu'une compromission d'un poste utilisateur ne permette de prendre le contrôle de tout le Système d'Information :
@@ -599,7 +630,7 @@ cd chemin\vers\le\programme\
               </div>
             </div>
 
-            <div class="card">
+            <div class="card p3-panel">
               <h3>Les 4 Partitions de la Base de Données Active Directory</h3>
               <p>L'annuaire AD n'est pas monolithique : il est découpé en 4 partitions répliquées différemment :</p>
               <div class="table-wrap">
@@ -641,7 +672,7 @@ cd chemin\vers\le\programme\
 
         <!-- Stage Tab 4 : Cisco vs Huawei -->
         <div class="tab-panel" data-panel-group="stage" data-panel="cisco-huawei">
-          <div class="card">
+          <div class="card p3-panel">
             <div class="card-header">
               <h3>Tableau d'équivalence des commandes Cisco IOS ↔ Huawei VRP</h3>
               <span class="badge">25 commandes</span>
@@ -689,15 +720,15 @@ cd chemin\vers\le\programme\
         <!-- Stage Tab 5 : Protocoles & Outils -->
         <div class="tab-panel" data-panel-group="stage" data-panel="protocoles">
           <div class="proto-grid">
-            <div class="card proto-item"><h4>802.1X &amp; RADIUS</h4><p>Protocole d'authentification réseau (Wi-Fi/filaire) nécessitant un certificat valide vérifié par un serveur RADIUS.</p></div>
-            <div class="card proto-item"><h4>Wazuh / SIEM / XDR</h4><p>Plateforme de sécurité open source : le SIEM centralise les journaux (logs) et le XDR corrèle les données de multiples sources.</p></div>
-            <div class="card proto-item"><h4>IDS / IPS (Suricata)</h4><p>L'IDS détecte les requêtes suspectes et alerte l'IPS, qui analyse et bloque le trafic malveillant en temps réel.</p></div>
-            <div class="card proto-item"><h4>Virtual Host</h4><p>Technique serveur web (Apache/Nginx) permettant d'héberger plusieurs sites web sur une même machine ou adresse IP.</p></div>
-            <div class="card proto-item"><h4>Reverse Proxy (Squid)</h4><p>Serveur intermédiaire placé devant les serveurs d'applications pour filtrer, optimiser et rediriger les requêtes clientes.</p></div>
-            <div class="card proto-item"><h4>Certificat numérique</h4><p>Carte d'identité numérique permettant d'authentifier un serveur et de chiffrer les échanges en transit (HTTPS).</p></div>
-            <div class="card proto-item"><h4>TOTP &amp; LDAP</h4><p>TOTP assure la double authentification temporaire ; LDAP centralise l'annuaire des identifiants et mots de passe.</p></div>
-            <div class="card proto-item"><h4>WDS &amp; RSAT</h4><p>WDS déploie des OS et logiciels à distance via le réseau (PXE/BIOS) ; RSAT administre des rôles serveur depuis un poste client.</p></div>
-            <div class="card proto-item"><h4>NTP</h4><p>Protocole de synchronisation d'horloge réseau (serveur de temps indispensable pour la validité des logs, Kerberos et TOTP).</p></div>
+            <div class="card p3-panel proto-item"><h4>802.1X &amp; RADIUS</h4><p>Protocole d'authentification réseau (Wi-Fi/filaire) nécessitant un certificat valide vérifié par un serveur RADIUS.</p></div>
+            <div class="card p3-panel proto-item"><h4>Wazuh / SIEM / XDR</h4><p>Plateforme de sécurité open source : le SIEM centralise les journaux (logs) et le XDR corrèle les données de multiples sources.</p></div>
+            <div class="card p3-panel proto-item"><h4>IDS / IPS (Suricata)</h4><p>L'IDS détecte les requêtes suspectes et alerte l'IPS, qui analyse et bloque le trafic malveillant en temps réel.</p></div>
+            <div class="card p3-panel proto-item"><h4>Virtual Host</h4><p>Technique serveur web (Apache/Nginx) permettant d'héberger plusieurs sites web sur une même machine ou adresse IP.</p></div>
+            <div class="card p3-panel proto-item"><h4>Reverse Proxy (Squid)</h4><p>Serveur intermédiaire placé devant les serveurs d'applications pour filtrer, optimiser et rediriger les requêtes clientes.</p></div>
+            <div class="card p3-panel proto-item"><h4>Certificat numérique</h4><p>Carte d'identité numérique permettant d'authentifier un serveur et de chiffrer les échanges en transit (HTTPS).</p></div>
+            <div class="card p3-panel proto-item"><h4>TOTP &amp; LDAP</h4><p>TOTP assure la double authentification temporaire ; LDAP centralise l'annuaire des identifiants et mots de passe.</p></div>
+            <div class="card p3-panel proto-item"><h4>WDS &amp; RSAT</h4><p>WDS déploie des OS et logiciels à distance via le réseau (PXE/BIOS) ; RSAT administre des rôles serveur depuis un poste client.</p></div>
+            <div class="card p3-panel proto-item"><h4>NTP</h4><p>Protocole de synchronisation d'horloge réseau (serveur de temps indispensable pour la validité des logs, Kerberos et TOTP).</p></div>
           </div>
         </div>
       </div>
@@ -707,13 +738,13 @@ cd chemin\vers\le\programme\
     <section class="section section-alt" id="missions">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Travaux Pratiques &amp; Infrastructure</span>
+          <span class="section-eyebrow">05 // TOPOLOGIE &amp; TARTARUS LAB</span>
           <h2>Schéma Logique &amp; Mission Linux GSB</h2>
           <p>Topologie complète de l'infrastructure réseau GSB et compte-rendu technique de la Mission 1 sur Debian (SRVLINB / SRVLINA / Kali).</p>
         </div>
 
         <!-- Schéma Logique Réseau -->
-        <div class="card schema-card">
+        <div class="card p3-panel schema-card">
           <div class="schema-info">
             <div class="badge badge-accent">Architecture GSB</div>
             <h3>Schéma Logique Infrastructure Réseau GSB</h3>
@@ -753,7 +784,7 @@ cd chemin\vers\le\programme\
           <!-- SRVLINB -->
           <div class="tab-panel active" data-panel-group="mission" data-panel="srvlinb">
             <div class="cards-grid-3">
-              <div class="card">
+              <div class="card p3-panel">
                 <h4>1.1 Serveur DNS (BIND9)</h4>
                 <p>Association du domaine <code>gsbfrance-890.com</code> vers l'IP du serveur web via <code>/etc/bind/named.conf.local</code>.</p>
                 <div class="code-block">
@@ -776,7 +807,7 @@ nslookup www.gsbfrance-890.com</code></pre>
                 </div>
               </div>
 
-              <div class="card">
+              <div class="card p3-panel">
                 <h4>1.2 Serveur DHCP (<code>isc-dhcp-server</code>)</h4>
                 <p>Distribution automatique d'adresses IP sur le sous-réseau <code>192.168.166.128/28</code> via <code>/etc/dhcp/dhcpd.conf</code>.</p>
                 <div class="code-block">
@@ -797,7 +828,7 @@ cat /var/lib/dhcp/dhcpd.leases</code></pre>
                 </div>
               </div>
 
-              <div class="card">
+              <div class="card p3-panel">
                 <h4>1.3 Accès distant SSH</h4>
                 <p>Installation d'<code>openssh-server</code> et durcissement de <code>/etc/ssh/sshd_config</code> en interdisant l'authentification root par mot de passe.</p>
                 <div class="code-block">
@@ -820,7 +851,7 @@ systemctl status ssh</code></pre>
           <!-- SRVLINA -->
           <div class="tab-panel" data-panel-group="mission" data-panel="srvlina">
             <div class="cards-grid-3">
-              <div class="card">
+              <div class="card p3-panel">
                 <h4>2.1 &amp; 2.2 Apache2, PHP &amp; VirtualHost HTTPS</h4>
                 <p>Activation de <code>mod_ssl</code>, redirection HTTP (80) → HTTPS (443) et déploiement de <code>/var/www/gsbfrance/index.php</code> affichant l'heure serveur.</p>
                 <div class="code-block">
@@ -846,7 +877,7 @@ apache2ctl configtest &amp;&amp; systemctl restart apache2</code></pre>
                 </div>
               </div>
 
-              <div class="card">
+              <div class="card p3-panel">
                 <h4>2.3 Dossier sécurisé <code>/secret</code> (.htaccess)</h4>
                 <p>Restriction d'accès à <code>/var/www/gsbfrance/secret</code> par authentification HTTP Basic avec <code>htpasswd</code> (utilisateur <code>lbonnet</code>).</p>
                 <div class="code-block">
@@ -865,7 +896,7 @@ Require valid-user</code></pre>
                 </div>
               </div>
 
-              <div class="card">
+              <div class="card p3-panel">
                 <h4>2.4 Partage Samba (<code>[profiles]</code>)</h4>
                 <p>Partage de fichiers inter-OS (Linux/Windows) pour les utilisateurs <code>rthomas</code> et <code>lbonnet</code>.</p>
                 <div class="code-block">
@@ -894,27 +925,27 @@ smbpasswd -a lbonnet
           <!-- Preuves / Captures -->
           <div class="tab-panel" data-panel-group="mission" data-panel="preuves">
             <div class="gallery-grid">
-              <figure class="card gallery-item" data-lightbox="assets/img/mission-ping-srvlinb.png" data-caption="Test Ping depuis SRVLINB vers SRVLINA (192.168.163.140)">
+              <figure class="card p3-panel gallery-item" data-lightbox="assets/img/mission-ping-srvlinb.png" data-caption="Test Ping depuis SRVLINB vers SRVLINA (192.168.163.140)">
                 <img src="assets/img/mission-ping-srvlinb.png" alt="Ping SRVLINB vers SRVLINA">
                 <figcaption>Ping SRVLINB → SRVLINA (192.168.163.140)</figcaption>
               </figure>
-              <figure class="card gallery-item" data-lightbox="assets/img/mission-ping-kali.png" data-caption="Test Ping depuis le client Kali vers SRVLINB (.141) et SRVLINA (.140)">
+              <figure class="card p3-panel gallery-item" data-lightbox="assets/img/mission-ping-kali.png" data-caption="Test Ping depuis le client Kali vers SRVLINB (.141) et SRVLINA (.140)">
                 <img src="assets/img/mission-ping-kali.png" alt="Ping Kali vers SRVLINB et SRVLINA">
                 <figcaption>Ping Kali → SRVLINB (.141) &amp; SRVLINA (.140)</figcaption>
               </figure>
-              <figure class="card gallery-item" data-lightbox="assets/img/mission-web-url.png" data-caption="Accès HTTPS au site GSB 890 par nom de domaine">
+              <figure class="card p3-panel gallery-item" data-lightbox="assets/img/mission-web-url.png" data-caption="Accès HTTPS au site GSB 890 par nom de domaine">
                 <img src="assets/img/mission-web-url.png" alt="Accès HTTPS https://www.gsbfrance-890.com">
                 <figcaption>Accès Web via URL (HTTPS)</figcaption>
               </figure>
-              <figure class="card gallery-item" data-lightbox="assets/img/mission-web-ip.png" data-caption="Accès HTTPS au site GSB 890 par adresse IP">
+              <figure class="card p3-panel gallery-item" data-lightbox="assets/img/mission-web-ip.png" data-caption="Accès HTTPS au site GSB 890 par adresse IP">
                 <img src="assets/img/mission-web-ip.png" alt="Accès HTTPS https://192.168.163.140">
                 <figcaption>Accès Web via IP (192.168.163.140)</figcaption>
               </figure>
-              <figure class="card gallery-item" data-lightbox="assets/img/mission-secret-url.png" data-caption="Accès au répertoire protégé /secret via URL">
+              <figure class="card p3-panel gallery-item" data-lightbox="assets/img/mission-secret-url.png" data-caption="Accès au répertoire protégé /secret via URL">
                 <img src="assets/img/mission-secret-url.png" alt="Accès /secret via URL">
                 <figcaption>Espace sécurisé /secret via URL</figcaption>
               </figure>
-              <figure class="card gallery-item" data-lightbox="assets/img/mission-secret-ip.png" data-caption="Accès au répertoire protégé /secret via adresse IP">
+              <figure class="card p3-panel gallery-item" data-lightbox="assets/img/mission-secret-ip.png" data-caption="Accès au répertoire protégé /secret via adresse IP">
                 <img src="assets/img/mission-secret-ip.png" alt="Accès /secret via IP">
                 <figcaption>Espace sécurisé /secret via IP</figcaption>
               </figure>
@@ -928,13 +959,13 @@ smbpasswd -a lbonnet
     <section class="section" id="tutoriel">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Procédure Pas-à-Pas</span>
+          <span class="section-eyebrow">06 // OPÉRATION DÉPLOIEMENT</span>
           <h2>Tutoriel — Installation d'un ePortfolio WordPress en DMZ</h2>
           <p>Procédure complète pour déployer et isoler son ePortfolio derrière un pare-feu virtualisé Stormshield sous VMware vCenter.</p>
         </div>
 
         <div class="steps-grid">
-          <article class="card step-card">
+          <article class="card p3-panel step-card">
             <div class="step-num">01</div>
             <h3>Déploiement Kali Linux sur vCenter</h3>
             <p>
@@ -945,7 +976,7 @@ smbpasswd -a lbonnet
             </p>
           </article>
 
-          <article class="card step-card">
+          <article class="card p3-panel step-card">
             <div class="step-num">02</div>
             <h3>Pare-feu Stormshield (3 interfaces)</h3>
             <p>Ajout et adressage de 3 cartes réseau sur le pare-feu Stormshield pour cloisonner le trafic :</p>
@@ -957,7 +988,7 @@ smbpasswd -a lbonnet
             <p class="muted-note">Le dernier octet / 3<sup>ème</sup> octet varie selon le numéro attribué à chaque étudiant (ici poste 63).</p>
           </article>
 
-          <article class="card step-card">
+          <article class="card p3-panel step-card">
             <div class="step-num">03</div>
             <h3>Initialisation WordPress</h3>
             <p>
@@ -975,7 +1006,7 @@ smbpasswd -a lbonnet
     <section class="section section-alt" id="glossaire">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Culture Cyber &amp; Référentiel</span>
+          <span class="section-eyebrow">07 // COMPENDIUM CYBER</span>
           <h2>Glossaire Cybersécurité</h2>
           <p>Les 17 notions fondamentales de sécurité des systèmes d'information issues de ma veille BTS SIO.</p>
         </div>
@@ -992,71 +1023,71 @@ smbpasswd -a lbonnet
         </div>
 
         <div class="glossary-grid" id="glossaryGrid">
-          <article class="card glossary-card" data-term="botnet réseau machines compromises contrôlées distance attaquant">
+          <article class="card p3-panel glossary-card" data-term="botnet réseau machines compromises contrôlées distance attaquant">
             <h3>Botnet</h3>
             <p>Réseau de machines compromises contrôlées à distance par un attaquant.</p>
           </article>
-          <article class="card glossary-card" data-term="cheval de troie programme légitime code malveillant caché">
+          <article class="card p3-panel glossary-card" data-term="cheval de troie programme légitime code malveillant caché">
             <h3>Cheval de Troie</h3>
             <p>Programme qui se présente comme légitime mais contient un code malveillant caché.</p>
           </article>
-          <article class="card glossary-card" data-term="cyberattaque action malveillante système information réseau compromettre données services">
+          <article class="card p3-panel glossary-card" data-term="cyberattaque action malveillante système information réseau compromettre données services">
             <h3>Cyberattaque</h3>
             <p>Action malveillante menée via un système d'information ou un réseau pour compromettre des données ou des services.</p>
           </article>
-          <article class="card glossary-card" data-term="cybersécurité moyens techniques organisationnels humains protéger systèmes réseaux données">
+          <article class="card p3-panel glossary-card" data-term="cybersécurité moyens techniques organisationnels humains protéger systèmes réseaux données">
             <h3>Cybersécurité</h3>
             <p>Ensemble des moyens techniques, organisationnels et humains permettant de protéger systèmes, réseaux et données contre les attaques ou incidents numériques.</p>
           </article>
-          <article class="card glossary-card" data-term="ddos attaque surcharge ressource site web service requêtes indisponible">
+          <article class="card p3-panel glossary-card" data-term="ddos attaque surcharge ressource site web service requêtes indisponible">
             <h3>DDoS</h3>
             <p>Attaque qui surcharge une ressource (site web, service) via un grand nombre de requêtes pour la rendre indisponible.</p>
           </article>
-          <article class="card glossary-card" data-term="exploit code technique tire parti vulnérabilité compromettre système">
+          <article class="card p3-panel glossary-card" data-term="exploit code technique tire parti vulnérabilité compromettre système">
             <h3>Exploit</h3>
             <p>Code ou technique qui tire parti d'une vulnérabilité pour compromettre un système.</p>
           </article>
-          <article class="card glossary-card" data-term="gestion des risques démarche identifier évaluer traiter risques sécurité probabilité impact">
+          <article class="card p3-panel glossary-card" data-term="gestion des risques démarche identifier évaluer traiter risques sécurité probabilité impact">
             <h3>Gestion des risques</h3>
             <p>Démarche qui consiste à identifier, évaluer et traiter les risques de sécurité pour réduire leur probabilité ou leur impact.</p>
           </article>
-          <article class="card glossary-card" data-term="intrusion accès non autorisé système réseau">
+          <article class="card p3-panel glossary-card" data-term="intrusion accès non autorisé système réseau">
             <h3>Intrusion</h3>
             <p>Accès non autorisé à un système ou à un réseau.</p>
           </article>
-          <article class="card glossary-card" data-term="keylogger outil enregistre frappes clavier récupérer identifiants mots de passe">
+          <article class="card p3-panel glossary-card" data-term="keylogger outil enregistre frappes clavier récupérer identifiants mots de passe">
             <h3>Keylogger</h3>
             <p>Outil qui enregistre les frappes clavier pour récupérer identifiants, mots de passe, etc.</p>
           </article>
-          <article class="card glossary-card" data-term="malware logiciel malveillant programme nuire voler détruire chiffrer espionner">
+          <article class="card p3-panel glossary-card" data-term="malware logiciel malveillant programme nuire voler détruire chiffrer espionner">
             <h3>Malware <small>(logiciel malveillant)</small></h3>
             <p>Programme conçu pour nuire (voler, détruire, chiffrer, espionner…) à un système ou à ses données.</p>
           </article>
-          <article class="card glossary-card" data-term="politique de sécurité document principes règles exigences sécurité organisation">
+          <article class="card p3-panel glossary-card" data-term="politique de sécurité document principes règles exigences sécurité organisation">
             <h3>Politique de sécurité</h3>
             <p>Document qui fixe les principes, règles et exigences de sécurité applicables dans une organisation.</p>
           </article>
-          <article class="card glossary-card" data-term="ransomware malware chiffre données victime réclame rançon accès">
+          <article class="card p3-panel glossary-card" data-term="ransomware malware chiffre données victime réclame rançon accès">
             <h3>Ransomware</h3>
             <p>Malware qui chiffre les données d'une victime et réclame une rançon pour en rendre l'accès.</p>
           </article>
-          <article class="card glossary-card" data-term="sécurité de l'information confidentialité intégrité disponibilité informations">
+          <article class="card p3-panel glossary-card" data-term="sécurité de l'information confidentialité intégrité disponibilité informations">
             <h3>Sécurité de l'information</h3>
             <p>Discipline qui vise à garantir la confidentialité, l'intégrité et la disponibilité des informations, qu'elles soient numériques ou non.</p>
           </article>
-          <article class="card glossary-card" data-term="spyware logiciel espion collecte informations utilisateur machine sans consentement">
+          <article class="card p3-panel glossary-card" data-term="spyware logiciel espion collecte informations utilisateur machine sans consentement">
             <h3>Spyware</h3>
             <p>Logiciel espion qui collecte des informations sur l'utilisateur ou la machine sans consentement.</p>
           </article>
-          <article class="card glossary-card" data-term="vulnérabilité faiblesse système processus exploitée menace">
+          <article class="card p3-panel glossary-card" data-term="vulnérabilité faiblesse système processus exploitée menace">
             <h3>Vulnérabilité</h3>
             <p>Faiblesse d'un système ou d'un processus pouvant être exploitée par une menace.</p>
           </article>
-          <article class="card glossary-card" data-term="virus malware propage infectant fichiers programmes exécutables">
+          <article class="card p3-panel glossary-card" data-term="virus malware propage infectant fichiers programmes exécutables">
             <h3>Virus</h3>
             <p>Type de malware qui se propage en infectant d'autres fichiers ou programmes exécutables.</p>
           </article>
-          <article class="card glossary-card" data-term="ver worm malware capable propager seul réseaux sans intervention humaine">
+          <article class="card p3-panel glossary-card" data-term="ver worm malware capable propager seul réseaux sans intervention humaine">
             <h3>Ver (worm)</h3>
             <p>Malware capable de se propager seul à travers les réseaux sans intervention humaine.</p>
           </article>
@@ -1068,9 +1099,9 @@ smbpasswd -a lbonnet
     <!-- CONTACT -->
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-banner card">
+        <div class="contact-banner card p3-panel">
           <div class="contact-intro">
-            <span class="section-eyebrow">Disponible du 11 janvier au 19 février 2027</span>
+            <span class="section-eyebrow">08 // VELVET CONTACT • 11 JANV. – 19 FÉV. 2027</span>
             <h2>Échangeons à propos de votre infrastructure ou d'une opportunité de stage</h2>
             <p>Basé entre <strong>Aurillac (15000)</strong> et <strong>Rodez (12000)</strong>, je suis disponible pour un entretien en présentiel ou à distance.</p>
           </div>
@@ -1102,7 +1133,8 @@ smbpasswd -a lbonnet
     <div class="container footer-inner">
       <p>© <span id="yearNow">2026</span> Radu-Mihail SAILA — ePortfolio BTS SIO SISR (Lycée Jean-Monnet Mermoz, Aurillac)</p>
       <div class="footer-links">
-        <a href="#accueil">Haut de page</a>
+        <a href="#cv">Voir le CV</a>
+        <a href="assets/docs/CV-Radu-SAILA.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <a href="assets/docs/Rapport-de-stage-1er-annee-BTS-1.pdf" target="_blank" rel="noopener">Rapport de stage (PDF)</a>
       </div>
     </div>

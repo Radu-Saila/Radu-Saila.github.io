@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GYOTRE (@gyotre) — Chaîne YouTube Persona</title>
-  <meta name="description" content="Page dédiée à la chaîne YouTube Gyotre (@gyotre) sur le thème Persona 5 : extrait Comment PERSONA 3 a SAUVÉ Atlus et description de la chaîne.">
+  <meta name="description" content="Page dédiée à la chaîne YouTube Gyotre (@gyotre) sur le thème Persona 5 : lecteur vedette Comment PERSONA 3 a SAUVÉ Atlus, sélection de vidéos et description de la chaîne.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/gyotre-p5.css?v=1">
+  <link rel="stylesheet" href="css/gyotre-p5.css?v=2">
 </head>
 <body>
   <!-- Bandeau supérieur avec flèche de retour au portfolio -->
@@ -19,7 +19,7 @@
         <span>RETOUR AU PORTFOLIO</span>
       </a>
 
-      <div class="p5-topbar-tag">★ PHANTOM ARCHIVE // YOUTUBE ★</div>
+      <div class="p5-topbar-tag">★ PHANTOM ARCHIVE // @GYOTRE ★</div>
     </div>
   </header>
 
@@ -71,17 +71,18 @@
         </div>
       </section>
 
-      <!-- Grille principale : Extrait vidéo + Description -->
-      <section class="p5-content-grid">
-        <!-- Vidéo vedette -->
+      <!-- Grille principale : Lecteur vedette + Calling Card À propos -->
+      <section class="p5-content-grid" id="playerSection">
         <article class="p5-panel p5-video-panel">
           <div class="p5-panel-ribbon">
-            <span>★ EXTRAIT VEDETTE ★</span>
+            <span id="activeVideoBadge">★ EXTRAIT VEDETTE ★</span>
           </div>
-          <h2>Comment PERSONA 3 a SAUVÉ Atlus</h2>
+          <h2 id="activeVideoTitle">Comment PERSONA 3 a SAUVÉ Atlus</h2>
+          <p class="p5-player-meta" id="activeVideoMeta">5,4 k vues • 25:15 • il y a 1 mois</p>
 
           <div class="p5-video-frame">
             <iframe
+              id="activeVideoIframe"
               src="https://www.youtube.com/embed/83SDJH6YDUc?rel=0"
               title="Comment PERSONA 3 a SAUVÉ Atlus — Gyotre"
               loading="lazy"
@@ -92,8 +93,8 @@
           </div>
 
           <div class="p5-video-footer">
-            <span class="p5-video-id">youtube.com/watch?v=83SDJH6YDUc</span>
-            <a href="https://www.youtube.com/watch?v=83SDJH6YDUc" target="_blank" rel="noopener" class="p5-btn p5-btn-sm p5-btn-black">
+            <span class="p5-video-id" id="activeVideoUrlText">youtube.com/watch?v=83SDJH6YDUc</span>
+            <a id="activeVideoWatchLink" href="https://www.youtube.com/watch?v=83SDJH6YDUc" target="_blank" rel="noopener" class="p5-btn p5-btn-sm p5-btn-black">
               OUVRIR SUR YOUTUBE →
             </a>
           </div>
@@ -127,6 +128,181 @@
           </div>
         </aside>
       </section>
+
+      <!-- Galerie d'exemples de vidéos de la chaîne -->
+      <section class="p5-videos-section" id="exemplesVideos">
+        <div class="p5-section-head">
+          <div>
+            <div class="p5-panel-ribbon">
+              <span>★ SÉLECTION DE VIDÉOS ★</span>
+            </div>
+            <h2>Exemples de vidéos sur la chaîne</h2>
+            <p class="p5-section-sub">Clique sur <strong>Lire dans le lecteur</strong> pour charger n'importe quelle vidéo directement ci-dessus, ou ouvre-la sur YouTube.</p>
+          </div>
+
+          <div class="p5-filters" role="tablist" aria-label="Filtrer les vidéos par catégorie">
+            <button type="button" class="p5-filter-btn active" data-filter="all">Toutes (9)</button>
+            <button type="button" class="p5-filter-btn" data-filter="analyse">Analyses &amp; Histoire</button>
+            <button type="button" class="p5-filter-btn" data-filter="humour">Humour &amp; Défis</button>
+            <button type="button" class="p5-filter-btn" data-filter="personnage">Personnages</button>
+          </div>
+        </div>
+
+        <div class="p5-videos-grid" id="p5VideosGrid">
+          <!-- 1 -->
+          <article class="p5-video-card is-playing" data-cat="analyse" data-id="83SDJH6YDUc" data-title="Comment PERSONA 3 a SAUVÉ Atlus" data-meta="5,4 k vues • 25:15 • il y a 1 mois" data-badge="★ EXTRAIT VEDETTE ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/83SDJH6YDUc/hqdefault.jpg" alt="Miniature Comment PERSONA 3 a SAUVÉ Atlus" loading="lazy">
+              <span class="p5-duration">25:15</span>
+              <span class="p5-cat-tag">ANALYSE</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Comment PERSONA 3 a SAUVÉ Atlus</h3>
+              <p class="p5-video-stats">5,4 k vues • il y a 1 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=83SDJH6YDUc" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="p5-video-card" data-cat="humour" data-id="RjNJnow-_LI" data-title="Persona 5 Randomizer m'a rendu fou" data-meta="6,3 k vues • 22:06 • il y a 8 mois" data-badge="★ TOP VUES // DÉFI ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/RjNJnow-_LI/hqdefault.jpg" alt="Miniature Persona 5 Randomizer m'a rendu fou" loading="lazy">
+              <span class="p5-duration">22:06</span>
+              <span class="p5-cat-tag">HUMOUR &amp; DÉFI</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Persona 5 Randomizer m'a rendu fou</h3>
+              <p class="p5-video-stats">6,3 k vues • il y a 8 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=RjNJnow-_LI" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="p5-video-card" data-cat="analyse" data-id="RJJCQX07f5A" data-title="Quel est le meilleur Opening de Persona ?" data-meta="4,3 k vues • 48:54 • il y a 7 mois" data-badge="★ TIER LIST &amp; ANALYSE ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/RJJCQX07f5A/hqdefault.jpg" alt="Miniature Quel est le meilleur Opening de Persona ?" loading="lazy">
+              <span class="p5-duration">48:54</span>
+              <span class="p5-cat-tag">ANALYSE</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Quel est le meilleur Opening de Persona ?</h3>
+              <p class="p5-video-stats">4,3 k vues • il y a 7 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=RJJCQX07f5A" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="p5-video-card" data-cat="humour" data-id="t3dsKrwE_CA" data-title="Persona VS la réalité" data-meta="3,6 k vues • 3:19 • il y a 6 mois" data-badge="★ HUMOUR ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/t3dsKrwE_CA/hqdefault.jpg" alt="Miniature Persona VS la réalité" loading="lazy">
+              <span class="p5-duration">3:19</span>
+              <span class="p5-cat-tag">HUMOUR</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Persona VS la réalité</h3>
+              <p class="p5-video-stats">3,6 k vues • il y a 6 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=t3dsKrwE_CA" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="p5-video-card" data-cat="humour" data-id="pBdq9nxvLnY" data-title="Ce que ta Waifu de Persona dit sur toi - Édition Persona 3" data-meta="2,4 k vues • 3:39 • il y a 4 mois" data-badge="★ HUMOUR // P3 ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/pBdq9nxvLnY/hqdefault.jpg" alt="Miniature Ce que ta Waifu de Persona dit sur toi - Édition Persona 3" loading="lazy">
+              <span class="p5-duration">3:39</span>
+              <span class="p5-cat-tag">HUMOUR</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Ce que ta Waifu de Persona dit sur toi - Édition Persona 3</h3>
+              <p class="p5-video-stats">2,4 k vues • il y a 4 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=pBdq9nxvLnY" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="p5-video-card" data-cat="humour" data-id="Em7oW_WcU5o" data-title="Japan Expo = Persona + Pote + Fun" data-meta="1,3 k vues • 21:36 • il y a 4 mois" data-badge="★ VLOG &amp; FUN ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/Em7oW_WcU5o/hqdefault.jpg" alt="Miniature Japan Expo = Persona + Pote + Fun" loading="lazy">
+              <span class="p5-duration">21:36</span>
+              <span class="p5-cat-tag">VLOG &amp; FUN</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Japan Expo = Persona + Pote + Fun</h3>
+              <p class="p5-video-stats">1,3 k vues • il y a 4 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=Em7oW_WcU5o" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="p5-video-card" data-cat="analyse" data-id="tPpK1vaK_Hc" data-title="Mes attentes pour Persona 4 Revival" data-meta="1 k vues • 6:36 • il y a 5 mois" data-badge="★ ANALYSE // P4 ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/tPpK1vaK_Hc/hqdefault.jpg" alt="Miniature Mes attentes pour Persona 4 Revival" loading="lazy">
+              <span class="p5-duration">6:36</span>
+              <span class="p5-cat-tag">ANALYSE</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Mes attentes pour Persona 4 Revival</h3>
+              <p class="p5-video-stats">1 k vues • il y a 5 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=tPpK1vaK_Hc" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="p5-video-card" data-cat="personnage" data-id="nZo6WI4-1Uc" data-title="Qui est - Yukari Takeba" data-meta="625 vues • 8:19 • il y a 6 mois" data-badge="★ PORTRAIT PERSONNAGE ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/nZo6WI4-1Uc/hqdefault.jpg" alt="Miniature Qui est - Yukari Takeba" loading="lazy">
+              <span class="p5-duration">8:19</span>
+              <span class="p5-cat-tag">PERSONNAGE</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Qui est - Yukari Takeba</h3>
+              <p class="p5-video-stats">625 vues • il y a 6 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=nZo6WI4-1Uc" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="p5-video-card" data-cat="personnage" data-id="bw-nsP4124A" data-title="Qui est - Yosuke Hanamura" data-meta="409 vues • 9:05 • il y a 4 mois" data-badge="★ PORTRAIT PERSONNAGE ★">
+            <div class="p5-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/bw-nsP4124A/hqdefault.jpg" alt="Miniature Qui est - Yosuke Hanamura" loading="lazy">
+              <span class="p5-duration">9:05</span>
+              <span class="p5-cat-tag">PERSONNAGE</span>
+            </div>
+            <div class="p5-video-body">
+              <h3>Qui est - Yosuke Hanamura</h3>
+              <p class="p5-video-stats">409 vues • il y a 4 mois</p>
+              <div class="p5-card-actions">
+                <button type="button" class="p5-card-btn p5-play-btn">Lire dans le lecteur</button>
+                <a href="https://www.youtube.com/watch?v=bw-nsP4124A" target="_blank" rel="noopener" class="p5-card-link">YouTube →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -136,5 +312,7 @@
       <span>★ GYOTRE // TAKE YOUR HEART ★</span>
     </div>
   </footer>
+
+  <script src="js/gyotre-p5.js?v=1"></script>
 </body>
 </html>

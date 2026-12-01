@@ -1,17 +1,17 @@
 (() => {
   const html = document.documentElement;
 
-  // 1. Thème clair / sombre
+  // 1. Thème clair p3re.jp / Dark Hour
   const themeToggle = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('portfolio-theme');
+  const savedTheme = localStorage.getItem('portfolio-p3re-theme');
   if (savedTheme === 'light' || savedTheme === 'dark') {
     html.setAttribute('data-theme', savedTheme);
   }
 
   themeToggle?.addEventListener('click', () => {
-    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     html.setAttribute('data-theme', next);
-    localStorage.setItem('portfolio-theme', next);
+    localStorage.setItem('portfolio-p3re-theme', next);
   });
 
   // 2. Menu mobile
@@ -30,8 +30,9 @@
     });
   });
 
-  // 3. Barre de progression & lien actif au scroll
+  // 3. Barre de progression, fond navbar au scroll & lien actif
   const progressBar = document.getElementById('scrollProgress');
+  const navbar = document.getElementById('navbar');
   const sections = [...document.querySelectorAll('main section[id]')];
   const navAnchors = [...document.querySelectorAll('.nav-links a')];
 
@@ -39,6 +40,7 @@
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
     if (progressBar) progressBar.style.width = `${pct}%`;
+    navbar?.classList.toggle('scrolled', window.scrollY > 36);
 
     const scrollPos = window.scrollY + 130;
     let currentId = '';

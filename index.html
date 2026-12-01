@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&family=Syncopate:wght@700&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=p3re2">
+  <link rel="stylesheet" href="css/styles.css?v=p3re3">
 </head>
 <body>
   <!-- Barre de progression de lecture -->
@@ -35,6 +35,14 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="search-trigger" id="searchTrigger" type="button" aria-label="Ouvrir la recherche" title="Rechercher sur le site (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Recherche</span>
+        </button>
+
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Basculer thème clair p3re.jp / Dark Hour" title="Basculer P3RE Clair / Dark Hour">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
@@ -1185,6 +1193,39 @@ smbpasswd -a lbonnet
     </div>
   </div>
 
-  <script src="js/script.js?v=p3re2"></script>
+  <!-- Modale Recherche fonctionnelle -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Recherche sur le portfolio">
+    <div class="search-dialog">
+      <div class="search-dialog-head">
+        <span class="search-dialog-kicker">RECHERCHE SUR LE SITE</span>
+        <button class="search-close" id="searchClose" type="button" aria-label="Fermer la recherche">&times;</button>
+      </div>
+      <form class="search-form" id="siteSearchForm">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="siteSearchInput" placeholder="Rechercher (CV, Guacamole, Squid, Huawei, Ransomware...)" autocomplete="off" aria-label="Terme à rechercher">
+        </div>
+        <button class="btn btn-pill btn-sm" type="submit">Rechercher →</button>
+      </form>
+      <div class="search-results" id="siteSearchResults" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Animation BAM Persona 5 lors de la recherche "Gyotre" -->
+  <div class="p5-bam-overlay" id="p5BamOverlay" aria-hidden="true">
+    <div class="p5-slash p5-slash-1"></div>
+    <div class="p5-slash p5-slash-2"></div>
+    <div class="p5-slash p5-slash-3"></div>
+    <div class="p5-bam-card">
+      <span class="p5-bam-tag">★ CALLING CARD DETECTED ★</span>
+      <div class="p5-bam-title">GYOTRE</div>
+      <span class="p5-bam-sub">TAKE YOUR HEART // YOUTUBE</span>
+    </div>
+  </div>
+
+  <script src="js/script.js?v=p3re3"></script>
 </body>
 </html>

@@ -170,4 +170,235 @@
       closeLightbox();
     }
   });
+
+  // 8. Recherche globale fonctionnelle + Easter Egg "Gyotre" -> Page Persona 5
+  const searchTrigger = document.getElementById('searchTrigger');
+  const searchModal = document.getElementById('searchModal');
+  const searchClose = document.getElementById('searchClose');
+  const siteSearchForm = document.getElementById('siteSearchForm');
+  const siteSearchInput = document.getElementById('siteSearchInput');
+  const siteSearchResults = document.getElementById('siteSearchResults');
+  const p5BamOverlay = document.getElementById('p5BamOverlay');
+
+  const searchIndex = [
+    {
+      title: 'Curriculum Vitae (CV complet)',
+      desc: 'CV à jour de Radu-Mihail SAILA (20 ans, Aurillac & Rodez, téléchargement PDF)',
+      badge: 'CV',
+      href: '#cv',
+      keywords: 'cv curriculum vitae radu saila pdf 20 ans aurillac rodez coordonnees'
+    },
+    {
+      title: 'Parcours & 7 Stages en entreprise',
+      desc: 'ENILV G. Pompidou, AID Informatique, SIA 12, Mairie de Rodez, ILLAM, MSA, CMS',
+      badge: 'Parcours',
+      href: '#profil',
+      tabGroup: 'profil',
+      tab: 'parcours',
+      keywords: 'parcours experiences stages enilv aid sia 12 mairie rodez illam msa cms diplome bac pro sn risc brevet'
+    },
+    {
+      title: 'Lettre de Motivation (Stage 2027)',
+      desc: 'Demande de stage 6 semaines du 11 janvier au 19 février 2027',
+      badge: 'Candidature',
+      href: '#profil',
+      tabGroup: 'profil',
+      tab: 'lettre',
+      keywords: 'lettre motivation candidature stage 2027 janvier fevrier cisco glpi pfsense opnsense'
+    },
+    {
+      title: 'Compétences Techniques SISR',
+      desc: 'Cisco, Huawei, VLAN, ACL, QoS, STP, Stormshield, Wazuh, AD, Debian, Docker',
+      badge: 'Compétences',
+      href: '#competences',
+      keywords: 'competences reseaux cisco huawei vlan acl qos stp stormshield pfsense opnsense wazuh suricata docker portainer'
+    },
+    {
+      title: 'Stage ENILV — Apache Guacamole & Docker',
+      desc: 'Déploiement Docker Compose, MySQL 8.4, Portainer et switch Huawei port 48 trunk',
+      badge: 'Stage ENILV',
+      href: '#stage',
+      tabGroup: 'stage',
+      tab: 'guacamole',
+      keywords: 'stage enilv pompidou apache guacamole docker compose portainer mysql huawei trunk'
+    },
+    {
+      title: 'Stage ENILV — TOTP, LDAP, DMZ & Incident Squid',
+      desc: 'Double authentification, filtre AD GG_Supervision, WebSocket Squid Reverse Proxy',
+      badge: 'Stage ENILV',
+      href: '#stage',
+      tabGroup: 'stage',
+      tab: 'dmz-ldap',
+      keywords: 'totp ldap dmz squid websocket reverse proxy gg_supervision recording logs'
+    },
+    {
+      title: 'Stage ENILV — Tiering AD & HardenAD',
+      desc: 'Cloisonnement T0/T1/T2, script HardenAD.ps1, maquette gsb.local et 4 partitions AD',
+      badge: 'Stage ENILV',
+      href: '#stage',
+      tabGroup: 'stage',
+      tab: 'tiering',
+      keywords: 'tiering active directory ad hardenad powershell gpo partitions schema configuration domaine gsb.local'
+    },
+    {
+      title: 'Référentiel Commandes Cisco IOS ↔ Huawei VRP',
+      desc: 'Tableau d’équivalence des 25 commandes réseau Cisco et Huawei',
+      badge: 'Référentiel',
+      href: '#stage',
+      tabGroup: 'stage',
+      tab: 'cisco-huawei',
+      keywords: 'cisco huawei commandes tableau equivalence system-view display trunk vlan'
+    },
+    {
+      title: 'Fiches Protocoles & Outils',
+      desc: '802.1X, RADIUS, Wazuh, SIEM, XDR, Suricata IDS/IPS, Virtual Host, WDS, RSAT, NTP',
+      badge: 'Protocoles',
+      href: '#stage',
+      tabGroup: 'stage',
+      tab: 'protocoles',
+      keywords: 'protocoles 802.1x radius wazuh siem xdr ids ips suricata virtualhost certificat wds rsat ntp'
+    },
+    {
+      title: 'Schéma Logique & Mission Linux GSB (SRVLINB / SRVLINA)',
+      desc: 'BIND9 DNS, isc-dhcp-server, SSH, Apache2 HTTPS, /secret (.htaccess) et Samba',
+      badge: 'Missions',
+      href: '#missions',
+      keywords: 'schema logique reseau gsb mission linux debian srvlinb srvlina kali bind9 dns dhcp ssh apache https secret htaccess samba'
+    },
+    {
+      title: 'Tutoriel — WordPress en DMZ derrière Stormshield',
+      desc: 'vCenter, Kali Linux, 3 cartes réseau Stormshield (192.168.90.63) et WordPress',
+      badge: 'Tutoriel',
+      href: '#tutoriel',
+      keywords: 'tutoriel wordpress dmz stormshield vcenter kali linux pare-feu 192.168.90.63 rsaila'
+    },
+    {
+      title: 'Glossaire Cybersécurité (17 définitions)',
+      desc: 'Botnet, Cheval de Troie, DDoS, Exploit, Keylogger, Malware, Ransomware, Spyware…',
+      badge: 'Glossaire',
+      href: '#glossaire',
+      keywords: 'glossaire cybersecurite botnet cheval troie cyberattaque ddos exploit gestion risques intrusion keylogger malware politique securite ransomware spyware vulnerabilite virus ver worm'
+    },
+    {
+      title: 'Contact & Coordonnées',
+      desc: '07 81 63 20 03 • radusailapro@gmail.com • Aurillac & Rodez',
+      badge: 'Contact',
+      href: '#contact',
+      keywords: 'contact telephone email mail adresse aurillac rodez stage 2027'
+    }
+  ];
+
+  const activateTab = (group, tab) => {
+    if (!group || !tab) return;
+    const btn = document.querySelector(`[data-tab-group="${group}"][data-tab="${tab}"]`);
+    btn?.click();
+  };
+
+  const openSearchModal = () => {
+    if (!searchModal) return;
+    searchModal.classList.add('open');
+    searchModal.setAttribute('aria-hidden', 'false');
+    renderSearchResults(siteSearchInput?.value || '');
+    setTimeout(() => siteSearchInput?.focus(), 40);
+  };
+
+  const closeSearchModal = () => {
+    if (!searchModal) return;
+    searchModal.classList.remove('open');
+    searchModal.setAttribute('aria-hidden', 'true');
+  };
+
+  const triggerGyotrePage = () => {
+    closeSearchModal();
+    if (p5BamOverlay) {
+      p5BamOverlay.classList.add('active');
+      p5BamOverlay.setAttribute('aria-hidden', 'false');
+      setTimeout(() => {
+        window.location.href = 'gyotre.html';
+      }, 1050);
+    } else {
+      window.location.href = 'gyotre.html';
+    }
+  };
+
+  const isGyotreQuery = (val) => {
+    const q = normalize(val.trim()).replace(/^@/, '');
+    return q === 'gyotre';
+  };
+
+  const renderSearchResults = (rawQuery) => {
+    if (!siteSearchResults) return;
+    const q = normalize(rawQuery.trim());
+    siteSearchResults.innerHTML = '';
+
+    const matches = q
+      ? searchIndex.filter((item) =>
+          normalize(`${item.title} ${item.desc} ${item.keywords}`).includes(q)
+        )
+      : searchIndex.slice(0, 6);
+
+    if (matches.length === 0) {
+      const p = document.createElement('p');
+      p.className = 'search-empty';
+      p.textContent = isGyotreQuery(rawQuery)
+        ? 'Cible détectée ! Appuyez sur Entrée ou cliquez sur Rechercher pour lancer la page Gyotre.'
+        : 'Aucun résultat trouvé sur le portfolio.';
+      siteSearchResults.appendChild(p);
+      return;
+    }
+
+    matches.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'search-result-item';
+      btn.innerHTML = `
+        <div>
+          <strong>${item.title}</strong>
+          <span>${item.desc}</span>
+        </div>
+        <span class="search-result-badge">${item.badge}</span>
+      `;
+      btn.addEventListener('click', () => {
+        closeSearchModal();
+        activateTab(item.tabGroup, item.tab);
+        if (item.href === '#glossaire' && glossarySearch && q) {
+          glossarySearch.value = rawQuery.trim();
+          glossarySearch.dispatchEvent(new Event('input'));
+        }
+        document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+      });
+      siteSearchResults.appendChild(btn);
+    });
+  };
+
+  searchTrigger?.addEventListener('click', openSearchModal);
+  searchClose?.addEventListener('click', closeSearchModal);
+  searchModal?.addEventListener('click', (e) => {
+    if (e.target === searchModal) closeSearchModal();
+  });
+
+  siteSearchInput?.addEventListener('input', (e) => {
+    renderSearchResults(e.target.value);
+  });
+
+  siteSearchForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = siteSearchInput?.value || '';
+    if (isGyotreQuery(raw)) {
+      triggerGyotrePage();
+      return;
+    }
+    const firstBtn = siteSearchResults?.querySelector('.search-result-item');
+    firstBtn?.click();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchModal?.classList.contains('open')) {
+      closeSearchModal();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearchModal();
+    }
+  });
 })();

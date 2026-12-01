@@ -235,6 +235,34 @@ code {
   gap: 0.55rem;
 }
 
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.search-trigger svg {
+  width: 15px;
+  height: 15px;
+}
+
+.search-trigger:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .theme-toggle {
   width: 36px;
   height: 36px;
@@ -1727,6 +1755,290 @@ a.contact-item:hover {
   color: #ffffff;
   font-size: 0.95rem;
   text-align: center;
+}
+
+/* Modale Recherche fonctionnelle */
+.search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(16, 36, 55, 0.72);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6.5vh 1rem 1.5rem;
+}
+
+.search-modal.open {
+  display: flex;
+}
+
+.search-dialog {
+  width: min(680px, 100%);
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 22, 60, 0.35);
+  overflow: hidden;
+  animation: fadeIn 0.18s ease;
+}
+
+.search-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  background: var(--band-ice);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-dialog-kicker {
+  font-family: var(--font-wide);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.search-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.search-input-wrap svg {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--ink-muted);
+}
+
+.search-input-wrap input {
+  width: 100%;
+  padding: 0.68rem 0.95rem 0.68rem 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--card-soft);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.search-input-wrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.search-results {
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 0.75rem 1.25rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--card-soft);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.search-result-item:hover {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.search-result-item strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.search-result-item span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.search-result-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .search-result-badge {
+  color: var(--accent);
+}
+
+.search-empty {
+  margin: 0.5rem 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Animation BAM Persona 5 lors de la recherche "Gyotre" */
+.p5-bam-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #09090b;
+  pointer-events: all;
+}
+
+.p5-bam-overlay.active {
+  display: flex;
+  animation: p5FlashBg 0.25s ease-out forwards;
+}
+
+.p5-slash {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 36vh;
+  transform: rotate(-11deg) scaleX(0);
+  transform-origin: left center;
+}
+
+.p5-slash-1 {
+  top: 8%;
+  background: #e60012;
+  border-top: 5px solid #ffffff;
+  border-bottom: 5px solid #ffffff;
+}
+
+.p5-slash-2 {
+  top: 38%;
+  background: #141418;
+  border-top: 4px solid #e60012;
+  border-bottom: 4px solid #ffffff;
+  transform-origin: right center;
+}
+
+.p5-slash-3 {
+  bottom: 6%;
+  background: #e60012;
+  border-top: 5px solid #ffffff;
+}
+
+.p5-bam-overlay.active .p5-slash-1 {
+  animation: p5SlashIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.p5-bam-overlay.active .p5-slash-2 {
+  animation: p5SlashIn 0.36s 0.08s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.p5-bam-overlay.active .p5-slash-3 {
+  animation: p5SlashIn 0.36s 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.p5-bam-card {
+  position: relative;
+  z-index: 2;
+  background: #09090b;
+  color: #ffffff;
+  border: 5px solid #ffffff;
+  box-shadow: 12px 12px 0 #e60012;
+  padding: 1.8rem 3.2rem;
+  text-align: center;
+  transform: rotate(-4deg) scale(2.4);
+  opacity: 0;
+}
+
+.p5-bam-overlay.active .p5-bam-card {
+  animation: p5BamSlam 0.42s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.p5-bam-tag {
+  display: inline-block;
+  background: #e60012;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  padding: 0.25rem 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+.p5-bam-title {
+  font-family: var(--font-wide);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 4px 4px 0 #e60012;
+}
+
+.p5-bam-sub {
+  display: block;
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  color: #ffd60a;
+}
+
+@keyframes p5FlashBg {
+  0% { background: #ffffff; }
+  40% { background: #e60012; }
+  100% { background: #09090b; }
+}
+
+@keyframes p5SlashIn {
+  from { transform: rotate(-11deg) scaleX(0); }
+  to { transform: rotate(-11deg) scaleX(1); }
+}
+
+@keyframes p5BamSlam {
+  0% { transform: rotate(-8deg) scale(2.3); opacity: 0; }
+  75% { transform: rotate(-2.5deg) scale(0.95); opacity: 1; }
+  100% { transform: rotate(-3.5deg) scale(1); opacity: 1; }
 }
 
 /* Responsive */

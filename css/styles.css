@@ -383,14 +383,14 @@ code {
   margin-top: 1.5rem;
 }
 
-/* HERO façon p3re.jp (blanc à gauche / eau bleu-cyan en diagonale à droite) */
+/* HERO avec vidéo Persona 3 Reload + dégradé sombre vers le bas */
 .hero {
   position: relative;
   min-height: 100svh;
   display: flex;
   align-items: center;
   padding: 7.5rem 0 6.5rem;
-  background: var(--band-white);
+  background: #030a18;
   overflow: hidden;
 }
 
@@ -401,44 +401,43 @@ code {
   overflow: hidden;
 }
 
-.hero-diagonal-water {
+.hero-video {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 62%;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  background:
-    radial-gradient(circle at 75% 15%, rgba(128, 209, 255, 0.85), transparent 48%),
-    linear-gradient(155deg, #2fb8ff 0%, #027be3 42%, #0029b9 100%);
-  clip-path: polygon(34% 0, 100% 0, 100% 100%, 2% 100%);
+  object-fit: cover;
+  object-position: center;
 }
 
-[data-theme="dark"] .hero-diagonal-water {
-  background:
-    radial-gradient(circle at 75% 15%, rgba(56, 189, 248, 0.45), transparent 48%),
-    linear-gradient(155deg, #0b4f8c 0%, #082b66 48%, #041336 100%);
-}
-
-.caustic-layer {
+.hero-video-gradient {
   position: absolute;
-  inset: -20%;
-  background-image:
-    radial-gradient(ellipse 140px 45px at 20% 25%, rgba(168, 236, 255, 0.35), transparent 70%),
-    radial-gradient(ellipse 190px 60px at 65% 18%, rgba(168, 236, 255, 0.28), transparent 70%),
-    radial-gradient(ellipse 120px 38px at 82% 45%, rgba(134, 237, 252, 0.22), transparent 70%),
-    radial-gradient(ellipse 210px 55px at 45% 68%, rgba(2, 158, 235, 0.3), transparent 70%);
-  animation: causticsDrift 14s ease-in-out infinite alternate;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 10, 26, 0.04) 0%,
+    rgba(3, 12, 30, 0.24) 42%,
+    rgba(2, 9, 24, 0.66) 74%,
+    rgba(2, 6, 16, 0.94) 100%
+  );
 }
 
-.caustic-2 {
-  animation-duration: 19s;
-  animation-direction: alternate-reverse;
-  opacity: 0.7;
-}
-
-@keyframes causticsDrift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-28px, 18px, 0) scale(1.06); }
+[data-theme="dark"] .hero-video-gradient {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 10, 26, 0.1) 0%,
+      rgba(3, 10, 26, 0.34) 42%,
+      rgba(2, 8, 20, 0.74) 75%,
+      rgba(2, 6, 16, 0.96) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(4, 12, 28, 0.72) 0%,
+      rgba(4, 12, 28, 0.36) 36%,
+      rgba(4, 12, 28, 0.06) 64%,
+      transparent 100%
+    );
 }
 
 .hero-waves {
@@ -532,7 +531,7 @@ code {
   flex-wrap: wrap;
   gap: 2rem;
   padding-top: 1.15rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .metric-value {
@@ -540,14 +539,16 @@ code {
   font-family: var(--font-serif);
   font-size: 1.7rem;
   font-weight: 600;
-  color: var(--ink);
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(2, 8, 22, 0.65);
   line-height: 1.1;
 }
 
 .metric-label {
   display: block;
   font-size: 0.8rem;
-  color: var(--ink-muted);
+  color: rgba(230, 244, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(2, 8, 22, 0.65);
 }
 
 .hero-right {
@@ -662,6 +663,7 @@ code {
 
 [data-theme="dark"] .scroll-cue {
   color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 .scroll-cue:hover {
@@ -2068,14 +2070,6 @@ a.contact-item:hover {
 
   .nav-sep {
     display: none;
-  }
-
-  .hero-diagonal-water {
-    width: 100%;
-    height: 44%;
-    top: auto;
-    bottom: 0;
-    clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
   }
 
   .hero-grid,

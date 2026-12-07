@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Met a jour assets/data/gyotre-stats.json depuis la vraie chaine YouTube @gyotre."""
+"""Met a jour assets/data/gyotre-stats.json depuis la chaine YouTube @gyotre."""
 
+import html as html_lib
 import json
 import re
 import urllib.request
@@ -60,58 +61,158 @@ def format_date_fr(iso_date: str) -> str:
         return iso_date[:10]
 
 
-def fetch_watch_details(video_id: str) -> tuple[int | None, str]:
+def fetch_watch_details(video_id: str) -> dict:
     try:
-        html = fetch_text(f"https://www.youtube.com/watch?v={video_id}")
-        vc_m = re.search(r'"viewCount":"(\d+)"', html)
-        len_m = re.search(r'"lengthSeconds":"(\d+)"', html)
-        views = int(vc_m.group(1)) if vc_m else None
+        page = fetch_text(f"https://www.youtube.com/watch?v={video_id}")
+        t_m = re.search(r'<meta name="title" content="([^"]+)"', page)
+        vc_m = re.search(r'"viewCount":"(\d+)"', page)
+        len_m = re.search(r'"lengthSeconds":"(\d+)"', page)
+        pd_m = re.search(r'"publishDate":"([^"]+)"', page)
+
+        title = html_lib.unescape(t_m.group(1)) if t_m else ""
+        views = int(vc_m.group(1)) if vc_m else 0
         duration = format_duration(int(len_m.group(1))) if len_m else ""
-        return views, duration
+        published = pd_m.group(1) if pd_m else ""
+        return {
+            "id": video_id,
+            "title": title,
+            "published": published,
+            "dateLabel": format_date_fr(published) if published else "",
+            "views": views,
+            "viewsLabel": format_compact_views(views),
+            "duration": duration,
+        }
     except Exception as exc:
         print(f"Warning: impossible de recuperer {video_id}: {exc}")
-        return None, ""
+        return {"id": video_id, "title": "", "published": "", "dateLabel": "", "views": 0, "viewsLabel": "", "duration": ""}
 
 
-def fetch_latest_videos() -> list[dict]:
-    rss_url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={VIDEOS_PLAYLIST_ID}"
-    xml_text = fetch_text(rss_url)
-    root = ET.fromstring(xml_text)
-    ns = {
-        "atom": "http://www.w3.org/2005/Atom",
-        "yt": "http://www.youtube.com/xml/schemas/2015",
-        "media": "http://search.yahoo.com/mrss/",
-    }
+def fetch_all_long_videos() -> list[dict]:
+    """Recupere toutes les videos longues de la chaine (hors Shorts) depuis UULF."""
+    uulf_url = f"https://www.youtube.com/playlist?list={VIDEOS_PLAYLIST_ID}"
+    page = fetch_text(uulf_url)
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", page)
+    ordered_ids: list[str] = []
+    seen: set[str] = set()
+    if m:
+        data = json.loads(m.group(1))
+
+        def walk(obj):
+            if isinstance(obj, dict):
+                if "watchEndpoint" in obj and isinstance(obj["watchEndpoint"], dict):
+                    vid = obj["watchEndpoint"].get("videoId")
+                    if vid and vid not in seen:
+                        seen.add(vid)
+                        ordered_ids.append(vid)
+                for val in obj.values():
+                    walk(val)
+            elif isinstance(obj, list):
+                for item in obj:
+                    walk(item)
+
+        walk(data)
+
+    # Fallback RSS si le parsing HTML ne renvoie rien
+    if not ordered_ids:
+        rss_url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={VIDEOS_PLAYLIST_ID}"
+        root = ET.fromstring(fetch_text(rss_url))
+        ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+        for entry in root.findall("atom:entry", ns):
+            vid = entry.find("yt:videoId", ns).text
+            if vid and vid not in seen:
+                seen.add(vid)
+                ordered_ids.append(vid)
 
     videos = []
-    for entry in root.findall("atom:entry", ns):
-        vid = entry.find("yt:videoId", ns).text
-        if not vid or vid in EXCLUDED_VIDEO_IDS:
+    for vid in ordered_ids:
+        if vid in EXCLUDED_VIDEO_IDS:
             continue
-
-        title = entry.find("atom:title", ns).text
-        published = entry.find("atom:published", ns).text
-        stats_el = entry.find(".//media:statistics", ns)
-        rss_views = int(stats_el.attrib.get("views", "0")) if stats_el is not None else 0
-
-        watch_views, duration = fetch_watch_details(vid)
-        views = watch_views if watch_views is not None else rss_views
-
-        videos.append(
-            {
-                "id": vid,
-                "title": title,
-                "published": published,
-                "dateLabel": format_date_fr(published),
-                "views": views,
-                "viewsLabel": format_compact_views(views),
-                "duration": duration,
-            }
-        )
-        if len(videos) >= LATEST_LIMIT:
-            break
-
+        info = fetch_watch_details(vid)
+        if info["title"]:
+            videos.append(info)
     return videos
+
+
+def fetch_playlists(long_videos_map: dict[str, dict]) -> list[dict]:
+    """Recupere les playlists publiques de la chaine @gyotre/playlists."""
+    pl_index_html = fetch_text(f"https://www.youtube.com/{CHANNEL_HANDLE}/playlists")
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", pl_index_html)
+    discovered: list[tuple[str, str]] = []
+    seen_pids: set[str] = set()
+
+    if m:
+        data = json.loads(m.group(1))
+
+        def walk_pl(obj):
+            if isinstance(obj, dict):
+                if "lockupViewModel" in obj:
+                    lm = obj["lockupViewModel"]
+                    pid = lm.get("contentId", "")
+                    if pid.startswith("PL") and pid not in seen_pids:
+                        title = lm.get("metadata", {}).get("lockupMetadataViewModel", {}).get("title", {}).get("content", "")
+                        if title:
+                            seen_pids.add(pid)
+                            discovered.append((pid, html_lib.unescape(title)))
+                for val in obj.values():
+                    walk_pl(val)
+            elif isinstance(obj, list):
+                for item in obj:
+                    walk_pl(item)
+
+        walk_pl(data)
+
+    playlists = []
+    for pid, pl_title in discovered:
+        pl_html = fetch_text(f"https://www.youtube.com/playlist?list={pid}")
+        pm = re.search(r"var ytInitialData = (\{.*?\});</script>", pl_html)
+        items = []
+        seen_vids: set[str] = set()
+
+        if pm:
+            pdata = json.loads(pm.group(1))
+
+            def walk_items(obj):
+                if isinstance(obj, dict):
+                    if "shortsLockupViewModel" in obj:
+                        sl = obj["shortsLockupViewModel"]
+                        vid = sl.get("onTap", {}).get("innertubeCommand", {}).get("reelWatchEndpoint", {}).get("videoId")
+                        if vid and vid not in seen_vids and vid not in EXCLUDED_VIDEO_IDS:
+                            seen_vids.add(vid)
+                            t = sl.get("overlayMetadata", {}).get("primaryText", {}).get("content", "")
+                            v_txt = sl.get("overlayMetadata", {}).get("secondaryText", {}).get("content", "")
+                            items.append({
+                                "id": vid,
+                                "title": html_lib.unescape(t),
+                                "viewsLabel": v_txt.replace("\xa0", " "),
+                                "duration": "Short",
+                                "dateLabel": "",
+                                "isShort": True,
+                            })
+                    elif "watchEndpoint" in obj and isinstance(obj["watchEndpoint"], dict):
+                        vid = obj["watchEndpoint"].get("videoId")
+                        if vid and vid not in seen_vids and vid not in EXCLUDED_VIDEO_IDS:
+                            seen_vids.add(vid)
+                            if vid in long_videos_map:
+                                items.append(long_videos_map[vid])
+                            else:
+                                items.append(fetch_watch_details(vid))
+                    for val in obj.values():
+                        walk_items(val)
+                elif isinstance(obj, list):
+                    for it in obj:
+                        walk_items(it)
+
+            walk_items(pdata)
+
+        if items:
+            playlists.append({
+                "id": pid,
+                "title": pl_title,
+                "url": f"https://www.youtube.com/playlist?list={pid}",
+                "videos": items,
+            })
+
+    return playlists
 
 
 def main() -> None:
@@ -124,16 +225,15 @@ def main() -> None:
     videos_count = clean_num_str(vids_m.group(1)) if vids_m else "166"
     total_views = clean_num_str(views_m.group(1)) if views_m else "247 229"
 
-    pinned_views, pinned_duration = fetch_watch_details(PINNED_VIDEO_ID)
-    pinned = {
-        "id": PINNED_VIDEO_ID,
-        "title": PINNED_VIDEO_TITLE,
-        "views": pinned_views or 5477,
-        "viewsLabel": format_compact_views(pinned_views or 5477),
-        "duration": pinned_duration or "25:15",
-    }
+    all_long = fetch_all_long_videos()
+    long_map = {v["id"]: v for v in all_long}
 
-    latest_videos = fetch_latest_videos()
+    pinned = long_map.get(PINNED_VIDEO_ID) or fetch_watch_details(PINNED_VIDEO_ID)
+    pinned["title"] = PINNED_VIDEO_TITLE
+
+    latest_videos = all_long[:LATEST_LIMIT]
+    popular_videos = sorted(all_long, key=lambda v: v.get("views", 0), reverse=True)
+    playlists = fetch_playlists(long_map)
 
     payload = {
         "channelId": CHANNEL_ID,
@@ -144,12 +244,17 @@ def main() -> None:
         "views": total_views,
         "pinnedVideo": pinned,
         "latestVideos": latest_videos,
+        "popularVideos": popular_videos,
+        "playlists": playlists,
     }
 
     out_path = Path("assets/data/gyotre-stats.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Mis a jour: {out_path} ({subscribers} subs, {len(latest_videos)} dernieres videos)")
+    print(
+        f"Mis a jour: {out_path} ({subscribers} subs, {len(latest_videos)} recentes, "
+        f"{len(popular_videos)} plus vues, {len(playlists)} playlists)"
+    )
 
 
 if __name__ == "__main__":

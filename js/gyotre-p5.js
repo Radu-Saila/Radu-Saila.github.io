@@ -14,7 +14,8 @@
   const statViews = document.getElementById('statViews');
   const statsSyncLabel = document.getElementById('statsSyncLabel');
   const videosGrid = document.getElementById('p5VideosGrid');
-  const sortBtns = [...document.querySelectorAll('.p5-filter-btn[data-sort]')];
+  const filtersBar = document.getElementById('p5Filters');
+  const popularTabBtn = document.getElementById('popularTabBtn');
 
   // Optionnel : coller une cle YouTube Data API v3 restreinte au domaine pour du temps reel a la seconde
   const YOUTUBE_API_KEY = '';
@@ -28,7 +29,9 @@
   };
 
   let latestVideos = [];
-  let currentSort = 'recent';
+  let popularVideos = [];
+  let playlists = [];
+  let currentView = 'recent';
   let currentVideoId = pinnedVideo.id;
 
   const formatInt = (num) => Number(num).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
@@ -55,7 +58,12 @@
     textSpan.textContent = `${modeLabel} // ${formatted}`;
   };
 
-  const loadVideoInPlayer = ({ id, title, meta, badge, autoplay = true }) => {
+  const getWatchUrl = (video) =>
+    video?.isShort
+      ? `https://www.youtube.com/shorts/${video.id}`
+      : `https://www.youtube.com/watch?v=${video.id}`;
+
+  const loadVideoInPlayer = ({ id, title, meta, badge, isShort = false, autoplay = true }) => {
     if (!id || !activeIframe) return;
     currentVideoId = id;
 
@@ -65,8 +73,12 @@
 
     activeIframe.src = `https://www.youtube.com/embed/${id}?rel=0${autoplay ? '&autoplay=1' : ''}`;
     activeIframe.title = `${title} — Gyotre`;
-    if (activeUrlText) activeUrlText.textContent = `youtube.com/watch?v=${id}`;
-    if (activeWatchLink) activeWatchLink.href = `https://www.youtube.com/watch?v=${id}`;
+    if (activeUrlText) {
+      activeUrlText.textContent = isShort ? `youtube.com/shorts/${id}` : `youtube.com/watch?v=${id}`;
+    }
+    if (activeWatchLink) {
+      activeWatchLink.href = isShort ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
+    }
 
     const isPinned = id === pinnedVideo.id;
     if (resetPinnedBtn) resetPinnedBtn.style.display = isPinned ? 'none' : 'inline-flex';
@@ -90,7 +102,7 @@
     }
   };
 
-  const buildVideoCard = (video, index) => {
+  const buildVideoCard = (video, tagLabel) => {
     const card = document.createElement('article');
     card.className = 'p5-video-card';
     card.dataset.id = video.id;
@@ -112,10 +124,12 @@
       thumbWrap.appendChild(dur);
     }
 
-    const tag = document.createElement('span');
-    tag.className = 'p5-cat-tag';
-    tag.textContent = index === 0 ? 'DERNIÈRE SORTIE' : `#${index + 1}`;
-    thumbWrap.appendChild(tag);
+    if (tagLabel) {
+      const tag = document.createElement('span');
+      tag.className = 'p5-cat-tag';
+      tag.textContent = tagLabel;
+      thumbWrap.appendChild(tag);
+    }
 
     const body = document.createElement('div');
     body.className = 'p5-video-body';
@@ -138,7 +152,7 @@
     playBtn.textContent = 'Lire dans le lecteur';
 
     const ytLink = document.createElement('a');
-    ytLink.href = `https://www.youtube.com/watch?v=${video.id}`;
+    ytLink.href = getWatchUrl(video);
     ytLink.target = '_blank';
     ytLink.rel = 'noopener';
     ytLink.className = 'p5-card-link';
@@ -157,7 +171,8 @@
         id: video.id,
         title: video.title,
         meta,
-        badge: index === 0 ? '★ DERNIÈRE VIDÉO ★' : '★ VIDÉO RÉCENTE ★',
+        badge: tagLabel ? `★ ${tagLabel} ★` : '★ VIDÉO @GYOTRE ★',
+        isShort: Boolean(video.isShort),
         autoplay: true,
       });
       playerSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -168,16 +183,51 @@
     return card;
   };
 
-  const renderGallery = () => {
-    if (!videosGrid || latestVideos.length === 0) return;
-    const list = currentSort === 'views'
-      ? [...latestVideos].sort((a, b) => (b.views || 0) - (a.views || 0))
-      : latestVideos;
+  filtersBar?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.p5-filter-btn[data-view]');
+    if (!btn) return;
+    currentView = btn.dataset.view || 'recent';
+    filtersBar.querySelectorAll('.p5-filter-btn[data-view]').forEach((b) => {
+      b.classList.toggle('active', b === btn);
+    });
+    renderGallery();
+  });
 
+  const renderPlaylistButtons = () => {
+    if (!filtersBar || !pinnedJumpBtn) return;
+    filtersBar.querySelectorAll('.p5-playlist-tab').forEach((el) => el.remove());
+
+    playlists.forEach((pl) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'p5-filter-btn p5-playlist-tab';
+      btn.dataset.view = `playlist:${pl.id}`;
+      btn.textContent = `${pl.title} (${pl.videos.length})`;
+      filtersBar.insertBefore(btn, pinnedJumpBtn);
+    });
+  };
+
+  const renderGallery = () => {
+    if (!videosGrid) return;
+    let list = latestVideos;
+    let getTag = (v, idx) => (idx === 0 ? 'DERNIÈRE SORTIE' : `#${idx + 1}`);
+
+    if (currentView === 'popular') {
+      list = popularVideos.length ? popularVideos : [...latestVideos].sort((a, b) => (b.views || 0) - (a.views || 0));
+      getTag = (v, idx) => `TOP #${idx + 1}`;
+    } else if (currentView.startsWith('playlist:')) {
+      const pid = currentView.replace('playlist:', '');
+      const pl = playlists.find((p) => p.id === pid);
+      if (pl) {
+        list = pl.videos;
+        getTag = () => pl.title.toUpperCase();
+      }
+    }
+
+    if (!list || list.length === 0) return;
     videosGrid.innerHTML = '';
-    list.slice(0, 9).forEach((video, idx) => {
-      const originalIndex = latestVideos.findIndex((v) => v.id === video.id);
-      videosGrid.appendChild(buildVideoCard(video, originalIndex >= 0 ? originalIndex : idx));
+    list.forEach((video, idx) => {
+      videosGrid.appendChild(buildVideoCard(video, getTag(video, idx)));
     });
   };
 
@@ -198,11 +248,16 @@
         }
       }
 
-      if (Array.isArray(data.latestVideos) && data.latestVideos.length > 0) {
-        latestVideos = data.latestVideos;
-        renderGallery();
+      if (Array.isArray(data.latestVideos)) latestVideos = data.latestVideos;
+      if (Array.isArray(data.popularVideos)) popularVideos = data.popularVideos;
+      if (Array.isArray(data.playlists)) playlists = data.playlists;
+
+      if (popularTabBtn && popularVideos.length) {
+        popularTabBtn.textContent = `Les plus vues (${popularVideos.length})`;
       }
 
+      renderPlaylistButtons();
+      renderGallery();
       updateSyncBadge(data.updatedAt, 'SYNC AUTO GITHUB');
     } catch {
       updateSyncBadge(null, 'STATS HORS LIGNE');
@@ -225,60 +280,18 @@
       if (statVideos && s?.videoCount) statVideos.textContent = formatInt(s.videoCount);
       if (statViews && s?.viewCount) statViews.textContent = formatInt(s.viewCount);
 
-      const uploadsId = ch.contentDetails?.relatedPlaylists?.uploads;
-      if (uploadsId) {
-        const plRes = await fetch(
-          `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=15&playlistId=${uploadsId}&key=${YOUTUBE_API_KEY}`
-        );
-        if (plRes.ok) {
-          const plJson = await plRes.json();
-          const ids = (plJson.items || []).map((i) => i.snippet?.resourceId?.videoId).filter(Boolean).join(',');
-          if (ids) {
-            const vRes = await fetch(
-              `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${ids}&key=${YOUTUBE_API_KEY}`
-            );
-            if (vRes.ok) {
-              const vJson = await vRes.json();
-              latestVideos = (vJson.items || []).slice(0, 9).map((item) => {
-                const vc = Number(item.statistics?.viewCount || 0);
-                const d = new Date(item.snippet?.publishedAt || '');
-                return {
-                  id: item.id,
-                  title: item.snippet?.title || '',
-                  dateLabel: Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('fr-FR'),
-                  views: vc,
-                  viewsLabel: formatCompactViews(vc),
-                  duration: '',
-                };
-              });
-              renderGallery();
-            }
-          }
-        }
-      }
-
       updateSyncBadge(new Date().toISOString(), 'LIVE API YOUTUBE');
-      return true;
+      return false; // laisse loadFromJson charger aussi les playlists et videos longues
     } catch {
       return false;
     }
   };
 
-  sortBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currentSort = btn.dataset.sort || 'recent';
-      sortBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      renderGallery();
-    });
-  });
-
   resetPinnedBtn?.addEventListener('click', () => loadPinnedVideo(false, true));
   pinnedJumpBtn?.addEventListener('click', () => loadPinnedVideo(true, true));
 
   (async () => {
-    const usedApi = await loadLiveFromYouTubeApi();
-    if (!usedApi) {
-      await loadFromJson();
-    }
+    await loadFromJson();
+    await loadLiveFromYouTubeApi();
   })();
 })();

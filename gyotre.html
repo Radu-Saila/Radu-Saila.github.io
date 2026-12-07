@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/gyotre-p5.css?v=2">
+  <link rel="stylesheet" href="css/gyotre-p5.css?v=3">
 </head>
 <body>
   <!-- Bandeau supérieur avec flèche de retour au portfolio -->
@@ -43,21 +43,26 @@
 
           <div class="p5-stats-row">
             <div class="p5-stat">
-              <strong>800</strong>
+              <strong id="statSubs">811</strong>
               <span>Abonnés</span>
             </div>
             <div class="p5-stat">
-              <strong>164</strong>
+              <strong id="statVideos">166</strong>
               <span>Vidéos</span>
             </div>
             <div class="p5-stat">
-              <strong>244 099</strong>
+              <strong id="statViews">247 229</strong>
               <span>Vues</span>
             </div>
             <div class="p5-stat">
               <strong>2018</strong>
               <span>Depuis sept. 2018</span>
             </div>
+          </div>
+
+          <div class="p5-sync-badge" id="statsSyncLabel">
+            <span class="p5-sync-dot" aria-hidden="true"></span>
+            <span>SYNC AUTO YOUTUBE // Chargement...</span>
           </div>
 
           <div class="p5-hero-actions">
@@ -330,6 +335,6 @@
     </div>
   </footer>
 
-  <script src="js/gyotre-p5.js?v=1"></script>
+  <script src="js/gyotre-p5.js?v=2"></script>
 </body>
 </html>

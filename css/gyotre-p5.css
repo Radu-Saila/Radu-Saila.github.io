@@ -242,6 +242,30 @@ a {
   gap: 0.9rem;
 }
 
+.p5-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.35rem;
+  padding: 0.32rem 0.85rem;
+  background: var(--p5-black);
+  border: 2px solid var(--p5-gold);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--p5-gold);
+  transform: skewX(-8deg);
+}
+
+.p5-sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
 /* Boutons P5 */
 .p5-btn {
   display: inline-flex;

@@ -1,50 +1,98 @@
 {
   "channelId": "UC33TmmevhnoiMb5TJlRsEhg",
   "handle": "@gyotre",
-  "updatedAt": "2026-12-07T17:27:39Z",
+  "updatedAt": "2026-12-07T17:32:44Z",
   "subscribers": "811",
   "videos": "166",
   "views": "247 229",
-  "videoViews": {
-    "83SDJH6YDUc": {
-      "views": 5477,
-      "label": "5,5 k vues"
+  "pinnedVideo": {
+    "id": "83SDJH6YDUc",
+    "title": "Comment PERSONA 3 a SAUVÉ Atlus",
+    "views": 5477,
+    "viewsLabel": "5,5 k vues",
+    "duration": "25:15"
+  },
+  "latestVideos": [
+    {
+      "id": "7OB2QTWPpXQ",
+      "title": "Mes HOT TAKES sur PERSONA. (je vais me faire des ennemis)",
+      "published": "2026-12-06T17:00:24+00:00",
+      "dateLabel": "06/12/2026",
+      "views": 3511,
+      "viewsLabel": "3,5 k vues",
+      "duration": "19:25"
     },
-    "RjNJnow-_LI": {
-      "views": 6409,
-      "label": "6,4 k vues"
+    {
+      "id": "BLmyQYugIuQ",
+      "title": "Le Remake de Persona 1 a leak ?! | Analyse et avis",
+      "published": "2026-11-08T17:00:32+00:00",
+      "dateLabel": "08/11/2026",
+      "views": 8787,
+      "viewsLabel": "8,8 k vues",
+      "duration": "15:41"
     },
-    "RJJCQX07f5A": {
-      "views": 4471,
-      "label": "4,5 k vues"
+    {
+      "id": "2hZRQ9B7dXc",
+      "title": "Le sens derrière les Paroles de SMT III : Nocturne (Il y en a pas)",
+      "published": "2026-10-25T17:00:20+00:00",
+      "dateLabel": "25/10/2026",
+      "views": 1149,
+      "viewsLabel": "1,1 k vues",
+      "duration": "24:00"
     },
-    "t3dsKrwE_CA": {
-      "views": 3698,
-      "label": "3,7 k vues"
+    {
+      "id": "nfMO8157OCA",
+      "title": "Quel est le MEILLEUR PROTAGONISTE de Persona ?",
+      "published": "2026-10-04T16:00:01+00:00",
+      "dateLabel": "04/10/2026",
+      "views": 11097,
+      "viewsLabel": "11,1 k vues",
+      "duration": "18:37"
     },
-    "ngJpPbov8MI": {
-      "views": 1215,
-      "label": "1,2 k vues"
+    {
+      "id": "cPN3eNwlo_M",
+      "title": "Le problème du LARP",
+      "published": "2026-09-20T17:00:36+00:00",
+      "dateLabel": "20/09/2026",
+      "views": 13539,
+      "viewsLabel": "13,5 k vues",
+      "duration": "13:21"
     },
-    "Em7oW_WcU5o": {
-      "views": 1395,
-      "label": "1,4 k vues"
+    {
+      "id": "gsesU--SLYo",
+      "title": "Mes démons préférés de Persona / SMT",
+      "published": "2026-08-16T16:00:09+00:00",
+      "dateLabel": "16/08/2026",
+      "views": 1528,
+      "viewsLabel": "1,5 k vues",
+      "duration": "18:06"
     },
-    "tPpK1vaK_Hc": {
-      "views": 1026,
-      "label": "1 k vues"
+    {
+      "id": "TgNL1gwhOkc",
+      "title": "Megaten : L'univers étendu de Persona et SMT | Megatenologie #0",
+      "published": "2026-08-09T16:00:20+00:00",
+      "dateLabel": "09/08/2026",
+      "views": 1829,
+      "viewsLabel": "1,8 k vues",
+      "duration": "15:53"
     },
-    "nZo6WI4-1Uc": {
-      "views": 626,
-      "label": "626 vues"
+    {
+      "id": "PMn2xjdiQyo",
+      "title": "La commu Française Persona a BESOIN de vous !",
+      "published": "2026-08-01T16:00:28+00:00",
+      "dateLabel": "01/08/2026",
+      "views": 5516,
+      "viewsLabel": "5,5 k vues",
+      "duration": "8:59"
     },
-    "bw-nsP4124A": {
-      "views": 411,
-      "label": "411 vues"
-    },
-    "d1OcQ0W4gNU": {
-      "views": 577,
-      "label": "577 vues"
+    {
+      "id": "V0fiYK6itc0",
+      "title": "La fin du physique : plus qu'un problème de format ?",
+      "published": "2026-07-26T16:00:10+00:00",
+      "dateLabel": "26/07/2026",
+      "views": 425,
+      "viewsLabel": "425 vues",
+      "duration": "11:49"
     }
-  }
+  ]
 }

@@ -4,23 +4,15 @@
 import json
 import re
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
 CHANNEL_HANDLE = "@gyotre"
 CHANNEL_ID = "UC33TmmevhnoiMb5TJlRsEhg"
-VIDEO_IDS = [
-    "83SDJH6YDUc",
-    "RjNJnow-_LI",
-    "RJJCQX07f5A",
-    "t3dsKrwE_CA",
-    "ngJpPbov8MI",
-    "Em7oW_WcU5o",
-    "tPpK1vaK_Hc",
-    "nZo6WI4-1Uc",
-    "bw-nsP4124A",
-    "d1OcQ0W4gNU",
-]
+PINNED_VIDEO_ID = "83SDJH6YDUc"
+PINNED_VIDEO_TITLE = "Comment PERSONA 3 a SAUVÉ Atlus"
+LATEST_LIMIT = 9
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
@@ -48,6 +40,78 @@ def format_compact_views(count: int) -> str:
     return f"{count} vues"
 
 
+def format_duration(seconds: int) -> str:
+    h, rem = divmod(seconds, 3600)
+    m, s = divmod(rem, 60)
+    if h > 0:
+        return f"{h}:{m:02d}:{s:02d}"
+    return f"{m}:{s:02d}"
+
+
+def format_date_fr(iso_date: str) -> str:
+    try:
+        dt = datetime.fromisoformat(iso_date.replace("Z", "+00:00"))
+        return dt.strftime("%d/%m/%Y")
+    except Exception:
+        return iso_date[:10]
+
+
+def fetch_watch_details(video_id: str) -> tuple[int | None, str]:
+    try:
+        html = fetch_text(f"https://www.youtube.com/watch?v={video_id}")
+        vc_m = re.search(r'"viewCount":"(\d+)"', html)
+        len_m = re.search(r'"lengthSeconds":"(\d+)"', html)
+        views = int(vc_m.group(1)) if vc_m else None
+        duration = format_duration(int(len_m.group(1))) if len_m else ""
+        return views, duration
+    except Exception as exc:
+        print(f"Warning: impossible de recuperer {video_id}: {exc}")
+        return None, ""
+
+
+def fetch_latest_videos() -> list[dict]:
+    rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
+    xml_text = fetch_text(rss_url)
+    root = ET.fromstring(xml_text)
+    ns = {
+        "atom": "http://www.w3.org/2005/Atom",
+        "yt": "http://www.youtube.com/xml/schemas/2015",
+        "media": "http://search.yahoo.com/mrss/",
+    }
+
+    videos = []
+    for entry in root.findall("atom:entry", ns):
+        link_el = entry.find("atom:link", ns)
+        href = link_el.attrib.get("href", "") if link_el is not None else ""
+        if "/shorts/" in href:
+            continue
+
+        vid = entry.find("yt:videoId", ns).text
+        title = entry.find("atom:title", ns).text
+        published = entry.find("atom:published", ns).text
+        stats_el = entry.find(".//media:statistics", ns)
+        rss_views = int(stats_el.attrib.get("views", "0")) if stats_el is not None else 0
+
+        watch_views, duration = fetch_watch_details(vid)
+        views = watch_views if watch_views is not None else rss_views
+
+        videos.append(
+            {
+                "id": vid,
+                "title": title,
+                "published": published,
+                "dateLabel": format_date_fr(published),
+                "views": views,
+                "viewsLabel": format_compact_views(views),
+                "duration": duration,
+            }
+        )
+        if len(videos) >= LATEST_LIMIT:
+            break
+
+    return videos
+
+
 def main() -> None:
     about_html = fetch_text(f"https://www.youtube.com/{CHANNEL_HANDLE}/about")
     subs_m = re.search(r'"subscriberCountText":"([^"]+)"', about_html)
@@ -55,37 +119,35 @@ def main() -> None:
     views_m = re.search(r'"viewCountText":"([^"]+)"', about_html)
 
     subscribers = clean_num_str(subs_m.group(1)) if subs_m else "811"
-    videos = clean_num_str(vids_m.group(1)) if vids_m else "166"
-    views = clean_num_str(views_m.group(1)) if views_m else "247 229"
+    videos_count = clean_num_str(vids_m.group(1)) if vids_m else "166"
+    total_views = clean_num_str(views_m.group(1)) if views_m else "247 229"
 
-    video_stats = {}
-    for vid in VIDEO_IDS:
-        try:
-            watch_html = fetch_text(f"https://www.youtube.com/watch?v={vid}")
-            vc_m = re.search(r'"viewCount":"(\d+)"', watch_html)
-            if vc_m:
-                count = int(vc_m.group(1))
-                video_stats[vid] = {
-                    "views": count,
-                    "label": format_compact_views(count),
-                }
-        except Exception as exc:
-            print(f"Warning: impossible de recuperer {vid}: {exc}")
+    pinned_views, pinned_duration = fetch_watch_details(PINNED_VIDEO_ID)
+    pinned = {
+        "id": PINNED_VIDEO_ID,
+        "title": PINNED_VIDEO_TITLE,
+        "views": pinned_views or 5477,
+        "viewsLabel": format_compact_views(pinned_views or 5477),
+        "duration": pinned_duration or "25:15",
+    }
+
+    latest_videos = fetch_latest_videos()
 
     payload = {
         "channelId": CHANNEL_ID,
         "handle": CHANNEL_HANDLE,
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "subscribers": subscribers,
-        "videos": videos,
-        "views": views,
-        "videoViews": video_stats,
+        "videos": videos_count,
+        "views": total_views,
+        "pinnedVideo": pinned,
+        "latestVideos": latest_videos,
     }
 
     out_path = Path("assets/data/gyotre-stats.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Mis a jour:", out_path, payload["subscribers"], payload["videos"], payload["views"])
+    print(f"Mis a jour: {out_path} ({subscribers} subs, {len(latest_videos)} dernieres videos)")
 
 
 if __name__ == "__main__":

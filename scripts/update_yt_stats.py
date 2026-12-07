@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Met a jour assets/data/gyotre-stats.json depuis la chaine YouTube @gyotre."""
+"""Met a jour assets/data/gyotre-stats.json depuis la vraie chaine YouTube @gyotre."""
 
 import json
 import re
@@ -9,14 +9,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 CHANNEL_HANDLE = "@gyotre"
-CHANNEL_ID = "UC33TmmevhnoiMb5TJlRsEhg"
+CHANNEL_ID = "UCRhHua5JTh8fxKZVcCOoAgQ"
+# Playlist YouTube officielle des videos longues (hors Shorts) : UC... -> UULF...
+VIDEOS_PLAYLIST_ID = "UULFRhHua5JTh8fxKZVcCOoAgQ"
 PINNED_VIDEO_ID = "83SDJH6YDUc"
 PINNED_VIDEO_TITLE = "Comment PERSONA 3 a SAUVÉ Atlus"
+EXCLUDED_VIDEO_IDS = {"pBdq9nxvLnY"}
 LATEST_LIMIT = 9
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
     "Accept-Language": "fr-FR,fr;q=0.9",
+    "Cookie": "SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmZyIAEaBgiA_LyaBg",
 }
 
 
@@ -70,7 +74,7 @@ def fetch_watch_details(video_id: str) -> tuple[int | None, str]:
 
 
 def fetch_latest_videos() -> list[dict]:
-    rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
+    rss_url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={VIDEOS_PLAYLIST_ID}"
     xml_text = fetch_text(rss_url)
     root = ET.fromstring(xml_text)
     ns = {
@@ -81,12 +85,10 @@ def fetch_latest_videos() -> list[dict]:
 
     videos = []
     for entry in root.findall("atom:entry", ns):
-        link_el = entry.find("atom:link", ns)
-        href = link_el.attrib.get("href", "") if link_el is not None else ""
-        if "/shorts/" in href:
+        vid = entry.find("yt:videoId", ns).text
+        if not vid or vid in EXCLUDED_VIDEO_IDS:
             continue
 
-        vid = entry.find("yt:videoId", ns).text
         title = entry.find("atom:title", ns).text
         published = entry.find("atom:published", ns).text
         stats_el = entry.find(".//media:statistics", ns)

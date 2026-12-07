@@ -18,7 +18,7 @@
 
   // Optionnel : coller une cle YouTube Data API v3 restreinte au domaine pour du temps reel a la seconde
   const YOUTUBE_API_KEY = '';
-  const CHANNEL_ID = 'UC33TmmevhnoiMb5TJlRsEhg';
+  const CHANNEL_ID = 'UCRhHua5JTh8fxKZVcCOoAgQ';
 
   let pinnedVideo = {
     id: '83SDJH6YDUc',

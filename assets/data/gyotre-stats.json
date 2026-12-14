@@ -1,7 +1,7 @@
 {
   "channelId": "UCRhHua5JTh8fxKZVcCOoAgQ",
   "handle": "@gyotre",
-  "updatedAt": "2026-12-13T19:02:10Z",
+  "updatedAt": "2026-12-14T01:25:57Z",
   "subscribers": "824",
   "videos": "169",
   "views": "251 449",
@@ -11,7 +11,7 @@
     "published": "",
     "dateLabel": "",
     "views": 0,
-    "viewsLabel": "0 vues",
+    "viewsLabel": "",
     "duration": ""
   },
   "latestVideos": [],
@@ -27,8 +27,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 416,
-          "viewsLabel": "416 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         },
         {
@@ -36,8 +36,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 628,
-          "viewsLabel": "628 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         },
         {
@@ -45,8 +45,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 585,
-          "viewsLabel": "585 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         }
       ]

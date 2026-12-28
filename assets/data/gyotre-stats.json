@@ -1,7 +1,7 @@
 {
   "channelId": "UCRhHua5JTh8fxKZVcCOoAgQ",
   "handle": "@gyotre",
-  "updatedAt": "2026-12-27T18:34:42Z",
+  "updatedAt": "2026-12-28T00:49:23Z",
   "subscribers": "842",
   "videos": "172",
   "views": "257 691",
@@ -11,31 +11,11 @@
     "published": "",
     "dateLabel": "",
     "views": 0,
-    "viewsLabel": "0 vues",
+    "viewsLabel": "",
     "duration": ""
   },
-  "latestVideos": [
-    {
-      "id": "KO9dBORJeUg",
-      "title": "AIGIS l’ARME qui a une ÂME - Analyse",
-      "published": "2026-12-06T05:01:28-08:00",
-      "dateLabel": "06/12/2026",
-      "views": 743,
-      "viewsLabel": "743 vues",
-      "duration": "8:34"
-    }
-  ],
-  "popularVideos": [
-    {
-      "id": "KO9dBORJeUg",
-      "title": "AIGIS l’ARME qui a une ÂME - Analyse",
-      "published": "2026-12-06T05:01:28-08:00",
-      "dateLabel": "06/12/2026",
-      "views": 743,
-      "viewsLabel": "743 vues",
-      "duration": "8:34"
-    }
-  ],
+  "latestVideos": [],
+  "popularVideos": [],
   "playlists": [
     {
       "id": "PLN-_6sZcvahA",
@@ -47,8 +27,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 426,
-          "viewsLabel": "426 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         },
         {
@@ -56,8 +36,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 629,
-          "viewsLabel": "629 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         },
         {
@@ -65,8 +45,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 588,
-          "viewsLabel": "588 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         }
       ]

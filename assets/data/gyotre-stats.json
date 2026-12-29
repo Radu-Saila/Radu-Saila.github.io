@@ -1,17 +1,17 @@
 {
   "channelId": "UCRhHua5JTh8fxKZVcCOoAgQ",
   "handle": "@gyotre",
-  "updatedAt": "2026-12-28T18:43:09Z",
+  "updatedAt": "2026-12-29T01:15:34Z",
   "subscribers": "842",
   "videos": "172",
-  "views": "257 856",
+  "views": "257 920",
   "pinnedVideo": {
     "id": "83SDJH6YDUc",
     "title": "Comment PERSONA 3 a SAUVÉ Atlus",
     "published": "",
     "dateLabel": "",
     "views": 0,
-    "viewsLabel": "0 vues",
+    "viewsLabel": "",
     "duration": ""
   },
   "latestVideos": [],
@@ -27,8 +27,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 427,
-          "viewsLabel": "427 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         },
         {
@@ -36,8 +36,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 630,
-          "viewsLabel": "630 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         },
         {
@@ -45,8 +45,8 @@
           "title": "",
           "published": "",
           "dateLabel": "",
-          "views": 588,
-          "viewsLabel": "588 vues",
+          "views": 0,
+          "viewsLabel": "",
           "duration": ""
         }
       ]

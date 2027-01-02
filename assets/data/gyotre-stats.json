@@ -1,22 +1,56 @@
 {
   "channelId": "UCRhHua5JTh8fxKZVcCOoAgQ",
   "handle": "@gyotre",
-  "updatedAt": "2027-01-01T23:24:26Z",
-  "subscribers": "846",
+  "updatedAt": "2027-01-02T05:28:51Z",
+  "subscribers": "847",
   "videos": "173",
-  "views": "260 228",
+  "views": "260 539",
   "pinnedVideo": {
     "id": "83SDJH6YDUc",
     "title": "Comment PERSONA 3 a SAUVÉ Atlus",
     "published": "",
     "dateLabel": "",
     "views": 0,
-    "viewsLabel": "0 vues",
+    "viewsLabel": "",
     "duration": ""
   },
   "latestVideos": [],
   "popularVideos": [],
   "playlists": [
+    {
+      "id": "PLN-_6sZcvahA",
+      "title": "Qui est",
+      "url": "https://www.youtube.com/playlist?list=PLN-_6sZcvahA",
+      "videos": [
+        {
+          "id": "bw-nsP4124A",
+          "title": "",
+          "published": "",
+          "dateLabel": "",
+          "views": 0,
+          "viewsLabel": "",
+          "duration": ""
+        },
+        {
+          "id": "nZo6WI4-1Uc",
+          "title": "",
+          "published": "",
+          "dateLabel": "",
+          "views": 0,
+          "viewsLabel": "",
+          "duration": ""
+        },
+        {
+          "id": "d1OcQ0W4gNU",
+          "title": "",
+          "published": "",
+          "dateLabel": "",
+          "views": 0,
+          "viewsLabel": "",
+          "duration": ""
+        }
+      ]
+    },
     {
       "id": "PLHcMY6PO6SOQuY5mmD92KaHCdVf5BPQBS",
       "title": "Build P5X - Short",
